@@ -8,6 +8,7 @@ interface RegisterFormProps {
 
 export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
   const [role, setRole] = useState<'tenant' | 'owner'>('tenant');
+  const [agreed, setAgreed] = useState(false); // State untuk checkbox custom
 
   return (
     <form className="flex flex-col gap-5 w-full max-w-md mx-auto">
@@ -17,7 +18,8 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
       <TextField label="Fullname" placeholder="Budi Siregar" type="text" />
       <TextField label="Email" placeholder="budi.siregar@gmail.com" type="email" />
 
-      {/* Role Selection (Custom UI sesuai gambar) */}
+      {/* --- Role Selection (Bullet Full Fill) --- */}
+{/* --- Role Selection (Solid Full Color Bullet) --- */}
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold text-gray-700">Role</label>
         <div className="flex gap-4">
@@ -25,30 +27,40 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
           {/* Opsi Tenant */}
           <div 
             onClick={() => setRole('tenant')}
-            className={`flex-1 flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${
-              role === 'tenant' ? 'border-teal-400 bg-teal-50' : 'border-gray-200'
+            className={`flex-1 flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all duration-200 ${
+              role === 'tenant' ? 'border-[#0DA3F3] bg-[#EAF9FB]' : 'border-[#E5E5E5] bg-white'
             }`}
           >
             <span className="text-sm font-medium text-gray-700">Tenant</span>
-            <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-              role === 'tenant' ? 'border-teal-500' : 'border-gray-300'
-            }`}>
-              {role === 'tenant' && <div className="w-2.5 h-2.5 rounded-full bg-teal-500" />}
+            
+            {/* Custom Bullet: Lingkaran Solid */}
+              <div
+                className={`w-5 h-5 rounded-full border transition-all duration-200 ${
+                  role === 'tenant' ? 'border-transparent' : 'bg-white border-[#E5E5E5]'
+                }`}
+                style={role === 'tenant' ? { background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' } : undefined}
+              >
+               {/* SAYA KOSONGKAN BAGIAN INI (Dulu ada div titik putih) */}
             </div>
           </div>
 
           {/* Opsi Property Owner */}
           <div 
             onClick={() => setRole('owner')}
-            className={`flex-1 flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${
-              role === 'owner' ? 'border-teal-400 bg-teal-50' : 'border-gray-200'
+            className={`flex-1 flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all duration-200 ${
+              role === 'owner' ? 'border-[#0DA3F3] bg-[#EAF9FB]' : 'border-[#E5E5E5] bg-white'
             }`}
           >
             <span className="text-sm font-medium text-gray-700">Property Owner</span>
-            <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-              role === 'owner' ? 'border-teal-500' : 'border-gray-300'
-            }`}>
-              {role === 'owner' && <div className="w-2.5 h-2.5 rounded-full bg-teal-500" />}
+            
+            {/* Custom Bullet: Lingkaran Solid */}
+              <div
+                className={`w-5 h-5 rounded-full border transition-all duration-200 ${
+                  role === 'owner' ? 'border-transparent' : 'bg-white border-[#E5E5E5]'
+                }`}
+                style={role === 'owner' ? { background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' } : undefined}
+              >
+               {/* SAYA KOSONGKAN BAGIAN INI JUGA */}
             </div>
           </div>
 
@@ -57,21 +69,50 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
           *Choose this if you are looking to search for and book an apartment
         </p>
       </div>
-
       {/* Input Password */}
       <TextField label="Password" placeholder="*****************" isPassword />
       <TextField label="Confirm Password" placeholder="*****************" isPassword />
 
-      {/* Checkbox Terms */}
-      <div className="flex items-start gap-2 mt-2">
-        <input type="checkbox" className="mt-1 w-4 h-4 text-teal-500 rounded focus:ring-teal-500" />
-        <p className="text-xs text-gray-500">
-          By registering, I agree to <span className="text-teal-500 font-bold cursor-pointer">Rentverse Terms & Conditions and Privacy Policy</span>
-        </p>
+      {/* --- Checkbox Terms (Custom Full Fill) --- */}
+      <div className="flex items-start gap-3 mt-2">
+        <div className="relative flex items-center mt-0.5">
+          <input
+            id="terms"
+            type="checkbox"
+            checked={agreed}
+            onChange={(e) => setAgreed(e.target.checked)}
+            className="peer sr-only" // Sembunyikan checkbox asli
+          />
+          
+          {/* Kotak Custom */}
+          <label
+            htmlFor="terms"
+            className={`w-5 h-5 border rounded cursor-pointer flex items-center justify-center transition-all duration-200 ${agreed ? 'border-transparent' : 'bg-white border-[#E5E5E5]'}`}
+            style={agreed ? { background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' } : undefined}
+          >
+            {/* Icon Centang Putih */}
+            <svg 
+              className={`w-3.5 h-3.5 text-white transition-transform duration-200 ${agreed ? 'scale-100' : 'scale-0'}`} 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor" 
+              strokeWidth="3"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </label>
+        </div>
+
+        <label htmlFor="terms" className="text-xs text-gray-500 cursor-pointer select-none">
+          By registering, I agree to <span className="text-[#0DA3F3] font-bold hover:underline">Rentverse Terms & Conditions and Privacy Policy</span>
+        </label>
       </div>
 
       {/* Tombol Next */}
-      <button className="w-full bg-teal-400 hover:bg-teal-500 text-white font-bold py-3 rounded-full transition-colors mt-2">
+      <button
+        className="w-full hover:opacity-90 text-white font-bold py-3 rounded-full transition-colors mt-2"
+        style={{ background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' }}
+      >
         Next
       </button>
 
@@ -80,7 +121,7 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
         Already have a Rentverse account?{' '}
         <span 
           onClick={onSwitchMode}
-          className="text-teal-500 font-bold cursor-pointer hover:underline"
+          className="text-[#0DA3F3] font-bold cursor-pointer hover:underline"
         >
           Sign in
         </span>

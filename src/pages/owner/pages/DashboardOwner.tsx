@@ -15,7 +15,7 @@ export const DashboardOwner = () => {
       {/* --- SIDEBAR --- */}
       <aside className="w-64 bg-slate-900 text-white flex flex-col">
         <div className="p-6">
-          <h1 className="text-2xl font-bold text-teal-400">Rentverse</h1>
+          <h1 className="text-2xl font-bold text-[#0DA3F3]">Rentverse</h1>
           <p className="text-xs text-slate-400 mt-1">Dashboard Area</p>
         </div>
 
@@ -35,7 +35,10 @@ export const DashboardOwner = () => {
         {/* User Profile Kecil di Bawah */}
         <div className="p-4 border-t border-slate-700">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-teal-500 flex items-center justify-center font-bold">
+            <div
+              className="w-10 h-10 rounded-full flex items-center justify-center font-bold"
+              style={{ background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' }}
+            >
               {userRole.charAt(0).toUpperCase()}
             </div>
             <div>

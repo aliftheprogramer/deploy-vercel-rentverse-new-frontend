@@ -18,9 +18,7 @@ export const TextField = ({ label, isPassword, className, ...props }: TextFieldP
       <div className="relative">
         <input
           type={isPassword ? (showPassword ? 'text' : 'password') : props.type}
-          // PERUBAHAN DI SINI:
-          // Saya mengganti 'border-white-300' menjadi 'border-[#E5E5E5]'
-          className="w-full rounded-lg bg-teal-50 px-4 py-3 text-sm text-gray-800 border border-[#E5E5E5] focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder-gray-400"
+          className="w-full rounded-lg bg-[#EAF9FB] px-4 py-3 text-sm text-gray-800 border border-[#E5E5E5] focus:outline-none focus:ring-2 focus:ring-[#0DA3F3] placeholder-gray-400"
           {...props}
         />
         
@@ -28,7 +26,7 @@ export const TextField = ({ label, isPassword, className, ...props }: TextFieldP
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-teal-500 hover:text-teal-700"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#0DA3F3] hover:text-[#03E7AF]"
           >
             {showPassword ? (
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">

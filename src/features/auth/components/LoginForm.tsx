@@ -13,7 +13,10 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
       <TextField label="Email" placeholder="budi.siregar@gmail.com" type="email" />
       <TextField label="Password" placeholder="*****************" isPassword />
 
-      <button className="w-full bg-teal-400 hover:bg-teal-500 text-white font-bold py-3 rounded-full transition-colors mt-4">
+      <button
+        className="w-full hover:opacity-90 text-white font-bold py-3 rounded-full transition-colors mt-4"
+        style={{ background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' }}
+      >
         Sign In
       </button>
 
@@ -21,7 +24,7 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
         Don't have an account?{' '}
         <span 
           onClick={onSwitchMode}
-          className="text-teal-500 font-bold cursor-pointer hover:underline"
+          className="text-[#0DA3F3] font-bold cursor-pointer hover:underline"
         >
           Register Now
         </span>
