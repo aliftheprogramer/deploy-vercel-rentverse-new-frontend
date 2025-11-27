@@ -20,11 +20,11 @@ export const AuthPage = () => {
         
         {/* OveNowrlay Text */}
         <div className="absolute inset-0 bg-white/60" /> {/* Sedikit putih supaya teks hitam terbaca */}
-        <div className="relative z-10 text-center px-10 max-w-lg">
-          <h1 className="text-6xl font-bold text-gray-900 mb-4">
+        <div className="relative z-10 text-center px-10 max-w-2xl flex flex-col items-center justify-center h-full">
+          <h1 className="text-6xl font-bold text-gray-900 mb-4 whitespace-nowrap">
             Welcome to Rentverse
           </h1>
-          <p className="text-gray-700 text-lg">
+          <p className="text-gray-900 text-lg font-medium">
             Realize your dream home. We craft spaces that are functional, 
             inspiring joy, tranquility, and connection.
           </p>
