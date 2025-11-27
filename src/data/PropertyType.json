@@ -1,0 +1,15 @@
+
+{
+  "propertyTypes": [
+    "Apartment",
+    "House",
+    "Condominium",
+    "Townhouse",
+    "Villa",
+    "Studio",
+    "Loft",
+    "Duplex",
+    "Penthouse",
+    "Cottage"
+  ]
+}

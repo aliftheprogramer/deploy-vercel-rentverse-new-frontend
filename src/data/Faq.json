@@ -1,0 +1,24 @@
+{
+  "faqs": [
+    {
+      "id": 1,
+      "question": "What is RENTVERSE?",
+      "answer": "Rentverse is a property rental platform that connects tenants with property owners seamlessly. We prioritize security, ease of use, and transparency in every transaction."
+    },
+    {
+      "id": 2,
+      "question": "How do I book a property?",
+      "answer": "Simply search for your desired location, choose a property that fits your budget, and click 'Book Now'. Follow the payment instructions, and you're all set!"
+    },
+    {
+      "id": 3,
+      "question": "Is my payment secure?",
+      "answer": "Yes, absolutely. We use an encrypted payment gateway to ensure that your financial data is safe. We also hold the payment until you successfully check-in."
+    },
+    {
+      "id": 4,
+      "question": "Can I cancel my booking?",
+      "answer": "Cancellation policies depend on the property owner. You can view the specific cancellation policy on the property detail page before booking."
+    }
+  ]
+}

@@ -2,11 +2,12 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Import Halaman Auth yang baru (sesuaikan path foldermu)
 import { AuthPage } from './features/auth/pages/AuthPage';
+import { WelcomePages } from './role/unauthorized/pages/WelcomePages';
 
 // Import Pages lainnya
-import { DashboardAdmin } from './pages/admin/pages/DashboardAdmin'; // Sesuaikan path jika sudah dipindah
-import { DashboardOwner } from './pages/owner/pages/DashboardOwner';
-import { DashboardTenant } from './pages/tenant/pages/DashboardTenant';
+import { DashboardAdmin } from './role/admin/pages/DashboardAdmin'; // Sesuaikan path jika sudah dipindah
+import { DashboardOwner } from './role/owner/pages/DashboardOwner';
+import { DashboardTenant } from './role/tenant/pages/DashboardTenant';
 
 // Import Guards
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -19,6 +20,8 @@ function App() {
         
         {/* --- PUBLIC ROUTE (Hanya untuk yang BELUM Login) --- */}
         <Route element={<PublicRoute />}>
+          {/* Halaman welcome di root untuk tampilan awal publik */}
+          <Route path="/" element={<WelcomePages />} />
           {/* Kalau buka /login, akan muncul AuthPage (Login/Register gabung) */}
           <Route path="/login" element={<AuthPage />} />
         </Route>
@@ -37,10 +40,8 @@ function App() {
           <Route path="/tenant" element={<DashboardTenant />} />
         </Route>
 
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        
-        {/* Tangkap URL ngawur (404) -> lempar ke login */}
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        {/* Tangkap URL ngawur (404) -> lempar ke root welcome */}
+        <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>
     </BrowserRouter>
