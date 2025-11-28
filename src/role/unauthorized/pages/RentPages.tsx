@@ -10,7 +10,7 @@ export const RentPages = () => {
             <TopBar />
             
             {/* Hero Section */}
-            <HeroSectionListProperty />
+            <HeroSectionListProperty listingType="RENT" />
 
             {/* List Property */}
             <main className="px-6 max-w-[1600px] mx-auto mt-16">

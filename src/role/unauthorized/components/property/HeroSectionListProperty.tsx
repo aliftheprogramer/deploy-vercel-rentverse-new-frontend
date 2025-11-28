@@ -73,7 +73,9 @@ const PriceRangeFilter = () => {
 // ==========================================
 // 3. MAIN COMPONENT: HERO SECTION LIST PROPERTY
 // ==========================================
-export const HeroSectionListProperty = () => {
+export const HeroSectionListProperty = ({ listingType }: { listingType?: 'RENT' | 'SALE' }) => {
+  const title = listingType === 'SALE' ? 'Looking to Buy a Property?' : 'Want to Rent a Property?';
+
   return (
     // Container utama dengan padding atas agar tidak tertutup navbar
     <section className="relative w-full h-[500px] md:h-[600px] mt-20 flex items-center justify-center px-4 md:px-8">
@@ -98,7 +100,7 @@ export const HeroSectionListProperty = () => {
         
         {/* Judul Besar */}
         <h1 className="text-3xl md:text-5xl font-bold text-white mb-8 text-center drop-shadow-lg">
-          Want to Rent a Property?
+          {title}
         </h1>
 
         {/* Property Type Selector */}
