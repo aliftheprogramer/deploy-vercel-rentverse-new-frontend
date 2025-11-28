@@ -5,10 +5,10 @@ import { TopBar } from "../components/TopBar";
 import { FooterCustom } from "../components/FooterCustom";
 
 // --- 2. Import Komponen Lokal (Bagian-bagian Halaman) ---
-import { HeroSection } from "../components/HeroSection";
-import { CitySection } from "../components/CarouselLocation"; // Pastikan path ini benar sesuai file kamu
-import { TestimonialSection } from "../components/Testimonial"; // Pastikan path ini benar sesuai file kamu
-import { AskSection } from "../components/AskSection";
+import { HeroSection } from "../components/home/HeroSection";
+import { CitySection } from "../components/home/CarouselLocation"; // Pastikan path ini benar sesuai file kamu
+import { TestimonialSection } from "../components/home/Testimonial"; // Pastikan path ini benar sesuai file kamu
+import { AskSection } from "../components/home/AskSection";
 
 export const WelcomePages = () => {
   return (

@@ -1,7 +1,7 @@
 // src/role/unauthorized/components/AskSection.tsx
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import faqData from '../../../data/Faq.json';
+import faqData from '../../../../data/Faq.json';
 
 // --- SUB-COMPONENT: ACCORDION ITEM ---
 interface AccordionItemProps {

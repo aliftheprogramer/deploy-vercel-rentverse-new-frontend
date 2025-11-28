@@ -1,4 +1,4 @@
-import cityData from '../../../data/City.json'; // Pastikan path ini sesuai
+import cityData from '../../../../data/City.json'; // Pastikan path ini sesuai
 
 interface City {
   id: number;

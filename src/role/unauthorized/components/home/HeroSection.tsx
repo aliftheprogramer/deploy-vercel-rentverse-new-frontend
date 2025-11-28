@@ -1,7 +1,7 @@
 // src/role/unauthorized/components/HeroSection.tsx
 import { Building2, MapPin, Search } from 'lucide-react';
 
-import propertyData from '../../../data/PropertyType.json'; 
+import propertyData from '../../../../data/PropertyType.json'; 
 
 
 const PropertyTypeSelector = () => {

@@ -1,19 +1,31 @@
+// src/role/unauthorized/pages/RentPages.tsx
 import { TopBar } from '../components/TopBar';
 import { FooterCustom } from '../components/FooterCustom';
+import { HeroSectionListProperty } from '../components/property/HeroSectionListProperty';
+import { ItemProperty } from '../components/property/ItemProperty'; // <--- Import Component Baru
 
 export const RentPages = () => {
-	return (
-		<div className="min-h-screen bg-gray-50 font-sans text-gray-900">
-			<TopBar />
-			<main className="pt-28 px-6 max-w-6xl mx-auto">
-				<h1 className="text-3xl font-bold mb-4">Rent Properties</h1>
-				<p className="text-gray-600">Listing of properties available for rent will appear here.</p>
-				{/* Placeholder content - replace with real listing component later */}
-			</main>
-			<FooterCustom />
-		</div>
-	);
+    return (
+        <div className="min-h-screen bg-gray-50 font-sans text-gray-900 pb-20">
+            <TopBar />
+            
+            {/* Hero Section */}
+            <HeroSectionListProperty />
+
+            {/* List Property */}
+            <main className="px-6 max-w-[1600px] mx-auto mt-16">
+                <div className="flex items-center justify-between mb-8">
+                    <h2 className="text-3xl font-bold text-gray-800">Latest Listings</h2>
+                    <p className="text-gray-500">Showing all available properties</p>
+                </div>
+                
+                {/* Panggil Component List Disini (hanya RENT) */}
+                <ItemProperty listingType="RENT" /> 
+            </main>
+
+            <FooterCustom />
+        </div>
+    );
 };
 
 export default RentPages;
-

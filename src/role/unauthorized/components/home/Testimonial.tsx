@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import testimonialData from '../../../data/Testimoni.json';
+import testimonialData from '../../../../data/Testimoni.json';
 
 interface Testimoni {
   id: number;
