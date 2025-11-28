@@ -7,36 +7,51 @@ export const TopBar = () => {
   return (
     <nav className="w-full h-[80px] flex items-center justify-between px-6 md:px-12 bg-white/80 backdrop-blur-md border-b border-gray-100 fixed top-0 left-0 z-50">
       
-      {/* --- LOGO SECTION --- */}
-      <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-        <img src="/metairflow-logo.png" alt="Metairflow" className="h-18" />
-      </div>
+      {/* --- LEFT SIDE: LOGO + NAVIGATION --- */}
+      {/* Saya buat div pembungkus (Wrapper) di sini agar mereka menyatu di kiri */}
+      <div className="flex items-center gap-16"> 
+        
+        {/* 1. LOGO SECTION */}
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
+          <img src="/metairflow-logo.png" alt="Metairflow" className="h-10 w-auto object-contain" /> 
+          {/* Note: Saya ubah h-18 jadi h-10 agar proporsional dengan navbar 80px */}
+        </div>
 
-      {/* --- CENTER NAVIGATION (Desktop Only) --- */}
-      <div className="hidden md:flex items-center gap-8">
-        <Link 
-          to="/" 
-          className="text-teal-500 font-bold text-sm hover:text-teal-600 transition-colors"
-        >
-          Home
-        </Link>
-        <Link 
-          to="/property" 
-          className="text-gray-500 font-medium text-sm hover:text-teal-500 transition-colors"
-        >
-          Property
-        </Link>
-        <Link 
-          to="/contact" 
-          className="text-gray-500 font-medium text-sm hover:text-teal-500 transition-colors"
-        >
-          Contact
-        </Link>
-      </div>
+        {/* 2. CENTER NAVIGATION (Desktop Only) */}
+        <div className="hidden md:flex items-center gap-8">
+          <Link 
+            to="/" 
+            className="text-teal-500 font-bold text-base hover:text-teal-600 transition-colors"
+          >
+            Home
+          </Link>
+          <Link 
+            to="/rent" 
+            className="text-gray-500 font-medium text-base hover:text-teal-500 transition-colors"
+          >
+            Rent
+          </Link>
+          <Link 
+            to="/buy" 
+            className="text-gray-500 font-medium text-base hover:text-teal-500 transition-colors"
+          >
+            Buy
+          </Link>
+          <Link 
+            to="/sell" 
+            className="text-gray-500 font-medium text-base hover:text-teal-500 transition-colors"
+          >
+            Sell
+          </Link>
+        </div>
 
-      {/* --- RIGHT ACTION BUTTONS (Desktop Only) --- */}
+      </div> 
+      {/* --- END LEFT SIDE WRAPPER --- */}
+
+
+      {/* --- RIGHT SIDE: ACTION BUTTONS (Desktop Only) --- */}
       <div className="hidden md:flex items-center gap-4">
-        {/* Tombol Login (Gradient Cyan) */}
+        {/* Tombol Login */}
         <button 
           onClick={() => navigate('/login')}
           className="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-teal-400 to-cyan-500 text-white text-sm font-semibold shadow-md hover:shadow-lg hover:brightness-105 transition-all duration-300"
@@ -45,9 +60,9 @@ export const TopBar = () => {
           Login
         </button>
 
-        {/* Tombol Register (Gray/Transparent) */}
+        {/* Tombol Register */}
         <button 
-          onClick={() => navigate('/login')} // Di AuthPage nanti bisa toggle ke Register
+          onClick={() => navigate('/login')} 
           className="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-gray-100 border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-200 hover:border-gray-300 transition-all duration-300"
         >
           <ArrowUpRightIcon className="text-gray-500 group-hover:text-gray-700" />
@@ -67,7 +82,7 @@ export const TopBar = () => {
   );
 };
 
-// --- ICON HELPER (Arrow Serong Kanan Atas) ---
+// --- ICON HELPER ---
 const ArrowUpRightIcon = ({ className }: { className?: string }) => (
   <svg 
     xmlns="http://www.w3.org/2000/svg" 

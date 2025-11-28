@@ -1,8 +1,8 @@
 // src/role/unauthorized/pages/WelcomePages.tsx
 
 // --- 1. Import Komponen Global (Navigasi & Footer) ---
-import { TopBar } from "../../../components/TopBar";
-import { FooterCustom } from "../../../components/FooterCustom";
+import { TopBar } from "../components/TopBar";
+import { FooterCustom } from "../components/FooterCustom";
 
 // --- 2. Import Komponen Lokal (Bagian-bagian Halaman) ---
 import { HeroSection } from "../components/HeroSection";
