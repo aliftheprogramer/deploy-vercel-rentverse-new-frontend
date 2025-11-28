@@ -1,5 +1,5 @@
 // src/components/TopBar.tsx
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, NavLink } from 'react-router-dom';
 
 export const TopBar = () => {
   const navigate = useNavigate();
@@ -19,30 +19,46 @@ export const TopBar = () => {
 
         {/* 2. CENTER NAVIGATION (Desktop Only) */}
         <div className="hidden md:flex items-center gap-8">
-          <Link 
-            to="/" 
-            className="text-teal-500 font-bold text-base hover:text-teal-600 transition-colors"
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              isActive
+                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
+                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
+            }
           >
             Home
-          </Link>
-          <Link 
-            to="/rent" 
-            className="text-gray-500 font-medium text-base hover:text-teal-500 transition-colors"
+          </NavLink>
+          <NavLink
+            to="/rent"
+            className={({ isActive }) =>
+              isActive
+                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
+                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
+            }
           >
             Rent
-          </Link>
-          <Link 
-            to="/buy" 
-            className="text-gray-500 font-medium text-base hover:text-teal-500 transition-colors"
+          </NavLink>
+          <NavLink
+            to="/buy"
+            className={({ isActive }) =>
+              isActive
+                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
+                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
+            }
           >
             Buy
-          </Link>
-          <Link 
-            to="/sell" 
-            className="text-gray-500 font-medium text-base hover:text-teal-500 transition-colors"
+          </NavLink>
+          <NavLink
+            to="/sell"
+            className={({ isActive }) =>
+              isActive
+                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
+                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
+            }
           >
             Sell
-          </Link>
+          </NavLink>
         </div>
 
       </div> 

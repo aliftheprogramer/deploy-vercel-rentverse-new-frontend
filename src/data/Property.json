@@ -1,0 +1,644 @@
+{
+  "properties": [
+    {
+      "id": "prop-001",
+      "title": "Georgetown Modern Condo",
+      "address": "Bandaraya Geortown, Northeast Penang, Penang",
+      "price": {
+        "amount": 300,
+        "currency": "RM",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 1,
+        "area": 421,
+        "areaUnit": "Sqft"
+      },
+      "description": "Discover this modern 421 sqft studio condo, now available for long-term rent. Located in the newly completed Georgetown project (finished in Dec 2022). Perfect for those seeking a stylish and convenient living space.",
+      "features": ["Kitchen", "TV", "Wi-Fi", "Pool", "Washer"],
+      "location": {
+        "latitude": 5.4141,
+        "longitude": 100.3288
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=2080&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=1587&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Pamela T",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-002",
+      "title": "Menteng Elite Apartment",
+      "address": "Jalan Menteng Raya, Jakarta Pusat, Indonesia",
+      "price": {
+        "amount": 15000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "area": 85,
+        "areaUnit": "m²"
+      },
+      "description": "Luxurious apartment in the heart of Jakarta. Close to business districts and high-end shopping malls. Features a city view balcony and premium furniture.",
+      "features": ["Gym", "Security 24/7", "Parking", "AC", "Balcony"],
+      "location": {
+        "latitude": -6.1878,
+        "longitude": 106.8365
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1512918760532-3edbed72481b?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1484154218962-a1c002085d2f?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Budi Santoso",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-003",
+      "title": "Ubud Zen Villa",
+      "address": "Jalan Raya Ubud, Gianyar, Bali, Indonesia",
+      "price": {
+        "amount": 25000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "area": 300,
+        "areaUnit": "m²"
+      },
+      "description": "Escape to paradise in this private villa surrounded by rice fields. Open-air living room, private infinity pool, and traditional Balinese architecture mixed with modern comfort.",
+      "features": ["Private Pool", "Garden", "Bathtub", "Staff", "Rice Field View"],
+      "location": {
+        "latitude": -8.5069,
+        "longitude": 115.2625
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1575607380295-a4f6d480e64c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Wayan Arta",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-004",
+      "title": "Dago Hills Family Home",
+      "address": "Dago Pakar, Bandung, West Java",
+      "price": {
+        "amount": 12000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "area": 250,
+        "areaUnit": "m²"
+      },
+      "description": "Spacious family home with cool mountain breeze. Large backyard for kids, cozy fireplace for the nights, and stunning view of Bandung city lights.",
+      "features": ["Backyard", "Fireplace", "Garage", "Mountain View", "Pet Friendly"],
+      "location": {
+        "latitude": -6.8723,
+        "longitude": 107.6250
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1599619351208-3e6c839d6828?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Siti Aminah",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-005",
+      "title": "Minimalist Loft Surabaya",
+      "address": "Tunjungan Plaza Area, Surabaya, East Java",
+      "price": {
+        "amount": 7500000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "area": 45,
+        "areaUnit": "m²"
+      },
+      "description": "Industrial style loft in the center of Surabaya. High ceilings, exposed brick walls, and open floor plan. Walking distance to malls and offices.",
+      "features": ["High Ceiling", "Workspace", "Smart TV", "Keyless Entry", "Gym Access"],
+      "location": {
+        "latitude": -7.2625,
+        "longitude": 112.7416
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1515263487990-61b07816b324?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Kevin Wijaya",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-006",
+      "title": "Omah Tentrem Jogja",
+      "address": "Prawirotaman, Yogyakarta, Indonesia",
+      "price": {
+        "amount": 5500000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "area": 90,
+        "areaUnit": "m²"
+      },
+      "description": "Traditional Javanese Joglo house with modern amenities. Located in the artistic heart of Yogyakarta. Peaceful garden and artistic interior.",
+      "features": ["Garden", "Terrace", "Traditional Design", "Quiet Area", "Bicycle Rental"],
+      "location": {
+        "latitude": -7.8188,
+        "longitude": 110.3688
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1598228723793-52759bba239c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1503174971373-b1f69850bded?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Joko Widodo",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-007",
+      "title": "Medan Royal Residence",
+      "address": "Polonia, Medan, North Sumatra",
+      "price": {
+        "amount": 9000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "area": 200,
+        "areaUnit": "m²"
+      },
+      "description": "Exclusive residence near the airport and business district. Fully furnished with classic furniture. Safe neighborhood with 24h security.",
+      "features": ["Carport", "Full Furnished", "AC", "Security", "Maid Room"],
+      "location": {
+        "latitude": 3.5952,
+        "longitude": 98.6722
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1600596542815-6ad4c4225c53?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1484154218962-a1c002085d2f?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Tigor Nasution",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-008",
+      "title": "Mandalika Surf Cottage",
+      "address": "Kuta Mandalika, Lombok, NTB",
+      "price": {
+        "amount": 18000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "area": 120,
+        "areaUnit": "m²"
+      },
+      "description": "Beachfront cottage walking distance to the famous Mandalika circuit and surf spots. Tropical vibe with open-air bathroom and hammock deck.",
+      "features": ["Beach Access", "Surf Rack", "Open Shower", "BBQ Area", "Sunset View"],
+      "location": {
+        "latitude": -8.8955,
+        "longitude": 116.2952
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Lalu Wire",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-009",
+      "title": "BSD City Smart Home",
+      "address": "The Icon BSD, Tangerang Selatan, Banten",
+      "price": {
+        "amount": 13500000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area": 150,
+        "areaUnit": "m²"
+      },
+      "description": "Modern minimalist house with smart home features. Integrated with voice assistant for lights and AC. Located in a green cluster with jogging track.",
+      "features": ["Smart Lock", "Fiber Optic", "Jogging Track", "Clubhouse", "Playground"],
+      "location": {
+        "latitude": -6.3051,
+        "longitude": 106.6575
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1598228723793-52759bba239c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Andre Tan",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-010",
+      "title": "Makassar Sea View Apt",
+      "address": "Losari Beach Area, Makassar, South Sulawesi",
+      "price": {
+        "amount": 8500000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "area": 60,
+        "areaUnit": "m²"
+      },
+      "description": "Wake up to the ocean view every morning. Located right in front of Pantai Losari. Walking distance to culinary spots and shopping centers.",
+      "features": ["Ocean View", "Swimming Pool", "Gym", "Balcony", "Food Court"],
+      "location": {
+        "latitude": -5.1477,
+        "longitude": 119.4327
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Daeng Rahmat",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-011",
+      "title": "Malang Mountain Villa",
+      "address": "Batu, Malang, East Java",
+      "price": {
+        "amount": 20000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 5,
+        "bathrooms": 4,
+        "area": 400,
+        "areaUnit": "m²"
+      },
+      "description": "Luxurious villa in the cool hills of Batu. Surrounded by apple orchards. Perfect for big families. Features a heated pool and BBQ pit.",
+      "features": ["Heated Pool", "Mountain View", "BBQ Area", "Garden", "Garage"],
+      "location": {
+        "latitude": -7.8671,
+        "longitude": 112.5239
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1595526114035-0d443867891c?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Pak Eko",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-012",
+      "title": "Kemang Hip Studio",
+      "address": "Kemang Selatan, Jakarta Selatan",
+      "price": {
+        "amount": 9500000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "area": 40,
+        "areaUnit": "m²"
+      },
+      "description": "Trendy studio apartment in the expat neighborhood of Kemang. Surrounded by cafes, bars, and art galleries. Great for young professionals.",
+      "features": ["Fully Furnished", "Pool", "Gym", "Cafe Nearby", "Wi-Fi"],
+      "location": {
+        "latitude": -6.2731,
+        "longitude": 106.819
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Sarah Jones",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-013",
+      "title": "Semarang Heritage House",
+      "address": "Kota Lama, Semarang, Central Java",
+      "price": {
+        "amount": 10000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area": 180,
+        "areaUnit": "m²"
+      },
+      "description": "Beautifully renovated colonial house in the historic Old Town. High ceilings, teak wood flooring, and vintage tiles. Unique living experience.",
+      "features": ["Vintage Design", "High Ceiling", "Patio", "Near Train Station", "Artistic"],
+      "location": {
+        "latitude": -6.968,
+        "longitude": 110.4283
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1512918760532-3edbed72481b?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Handoko",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-014",
+      "title": "Batam Seaview Condo",
+      "address": "Nagoya, Batam, Riau Islands",
+      "price": {
+        "amount": 7000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "area": 75,
+        "areaUnit": "m²"
+      },
+      "description": "Strategic condo near the ferry terminal to Singapore. Great investment and living space. Shopping malls and food centers nearby.",
+      "features": ["Sea View", "Pool", "Gym", "Close to Ferry", "Mall Access"],
+      "location": {
+        "latitude": 1.1301,
+        "longitude": 104.0529
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1484154218962-a1c002085d2f?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Merry Riana",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-015",
+      "title": "Canggu Digital Nomad Hub",
+      "address": "Berawa, Canggu, Bali",
+      "price": {
+        "amount": 16000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "area": 55,
+        "areaUnit": "m²"
+      },
+      "description": "Modern loft specifically designed for digital nomads. High speed internet, ergonomic chair, and coworking space access included.",
+      "features": ["Fast Wi-Fi", "Coworking", "Pool", "Cafe", "Near Beach"],
+      "location": {
+        "latitude": -8.6478,
+        "longitude": 115.1385
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1512918760532-3edbed72481b?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Alex Smith",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-016",
+      "title": "Bogor Botanical House",
+      "address": "Kebun Raya Area, Bogor, West Java",
+      "price": {
+        "amount": 6500000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area": 140,
+        "areaUnit": "m²"
+      },
+      "description": "Cozy house surrounded by lush greenery, near the famous Botanical Garden. Fresh air and quiet neighborhood, perfect for relaxation.",
+      "features": ["Garden", "Carport", "Near Park", "Quiet", "Fresh Air"],
+      "location": {
+        "latitude": -6.5971,
+        "longitude": 106.7991
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Ibu Ratna",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-017",
+      "title": "Solo Batik Residence",
+      "address": "Laweyan, Solo, Central Java",
+      "price": {
+        "amount": 4500000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area": 160,
+        "areaUnit": "m²"
+      },
+      "description": "House in the historic Batik village of Laweyan. Close to traditional markets and cultural sites. Authentic Javanese atmosphere.",
+      "features": ["Cultural Area", "Terrace", "Carport", "Traditional", "Affordable"],
+      "location": {
+        "latitude": -7.5666,
+        "longitude": 110.8166
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1599619351208-3e6c839d6828?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1503174971373-b1f69850bded?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Pak Slamet",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-018",
+      "title": "Balikpapan Coastal Home",
+      "address": "Jalan Sudirman, Balikpapan, East Kalimantan",
+      "price": {
+        "amount": 8000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area": 130,
+        "areaUnit": "m²"
+      },
+      "description": "Modern house overlooking the Makassar Strait. Clean city, secure complex, and close to the airport. Ideal for expats.",
+      "features": ["Ocean View", "Security", "Garage", "Clean Water", "Garden"],
+      "location": {
+        "latitude": -1.2379,
+        "longitude": 116.8529
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1512918760532-3edbed72481b?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600596542815-6ad4c4225c53?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Rudi Hartono",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-019",
+      "title": "Palembang River Side",
+      "address": "Musi River Area, Palembang, South Sumatra",
+      "price": {
+        "amount": 5000000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "area": 100,
+        "areaUnit": "m²"
+      },
+      "description": "Experience life by the iconic Musi River. Close to Ampera Bridge and local culinary legends like Pempek. Vibrant neighborhood.",
+      "features": ["River View", "Strategic", "Culinary Spot", "Carport", "AC"],
+      "location": {
+        "latitude": -2.9909,
+        "longitude": 104.7567
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Cek Ujang",
+        "contactUrl": "#"
+      }
+    },
+    {
+      "id": "prop-020",
+      "title": "Manado Bay View",
+      "address": "Boulevard, Manado, North Sulawesi",
+      "price": {
+        "amount": 7800000,
+        "currency": "IDR",
+        "period": "mo"
+      },
+      "specs": {
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "area": 88,
+        "areaUnit": "m²"
+      },
+      "description": "Apartment with stunning sunset views of Manado Bay. Located in the bustling Boulevard area, famous for seafood and shopping.",
+      "features": ["Sunset View", "Mall Access", "Seafood Nearby", "Pool", "Gym"],
+      "location": {
+        "latitude": 1.4748,
+        "longitude": 124.8428
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2000&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?q=80&w=2000&auto=format&fit=crop"
+      ],
+      "owner": {
+        "name": "Angelica",
+        "contactUrl": "#"
+      }
+    }
+  ]
+}

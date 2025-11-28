@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 // Import Halaman Auth yang baru (sesuaikan path foldermu)
 import { AuthPage } from './features/auth/pages/AuthPage';
 import { WelcomePages } from './role/unauthorized/pages/WelcomePages';
+import { RentPages } from './role/unauthorized/pages/RentPages';
+import { BuyPages } from './role/unauthorized/pages/BuyPages';
+import { SellPages } from './role/unauthorized/pages/SellPages';
 
 // Import Pages lainnya
 import { DashboardAdmin } from './role/admin/pages/DashboardAdmin'; // Sesuaikan path jika sudah dipindah
@@ -17,11 +20,12 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        
-        {/* --- PUBLIC ROUTE (Hanya untuk yang BELUM Login) --- */}
         <Route element={<PublicRoute />}>
           {/* Halaman welcome di root untuk tampilan awal publik */}
           <Route path="/" element={<WelcomePages />} />
+          <Route path="/rent" element={<RentPages />} />
+          <Route path="/buy" element={<BuyPages />} />
+          <Route path="/sell" element={<SellPages />} />
           {/* Kalau buka /login, akan muncul AuthPage (Login/Register gabung) */}
           <Route path="/login" element={<AuthPage />} />
         </Route>
