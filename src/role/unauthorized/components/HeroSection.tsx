@@ -36,7 +36,11 @@ const SearchWidget = () => {
         <input
           type="text"
           placeholder="Address"
-          className="w-full bg-[#F0F2F5] text-gray-700 px-6 py-4 rounded-full border-none focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder-gray-400"
+          // PERUBAHAN DI SINI:
+          // 1. bg-[#F0F2F5]/90 -> Membuat background sedikit transparan
+          // 2. backdrop-blur-sm -> Efek blur di belakangnya (opsional, biar cantik)
+          // 3. border border-gray-300 -> Memberikan garis tepi abu-abu
+          className="w-full bg-[#F0F2F5]/90 backdrop-blur-sm text-gray-700 px-6 py-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder-gray-400 transition-all"
         />
         <MapPin className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
       </div>
@@ -49,7 +53,6 @@ const SearchWidget = () => {
     </div>
   );
 };
-
 export const HeroSection = () => {
   return (
     <section className="relative w-full min-h-[600px] flex items-center justify-center pt-20 pb-20 px-6 overflow-hidden mt-12">
