@@ -52,7 +52,7 @@ const SearchWidget = () => {
 
 export const HeroSection = () => {
   return (
-    <section className="relative w-full min-h-[600px] flex items-center justify-center pt-20 pb-20 px-6 overflow-hidden">
+    <section className="relative w-full min-h-[600px] flex items-center justify-center pt-20 pb-20 px-6 overflow-hidden mt-12">
       
       {/* Background Image & Overlay */}
       <div className="absolute inset-0 z-0">
