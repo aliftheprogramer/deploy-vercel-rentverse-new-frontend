@@ -3,7 +3,7 @@
     {
       "id": 1,
       "nama": "Alice Johnson",
-      "imageUrl": "https://imgs.search.brave.com/RZKcTsE_Dp6DKOp6jpTZ2AbPpAmQmJkvWI13wUNnROc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRpYS5nZXR0eWltYWdlcy5jb20vaWQvNTM0MDE3NTYvcGhvdG8vdW5zcGVjaWZpZWQtYXVzdHJpYW4tYm9ybi1nZXJtYW4tbmF6aS1kaWN0YXRvci1hZG9sZi1oaXRsZXItY29sb3VyaXplZC1waG90by5qcGc_cz02MTJ4NjEyJnc9MCZrPTIwJmM9eUtJdDBXQWkzQUgzS0cyNXlmM293RkUtM1kwLV9QVkteeU5wOGt1UkJrMD0",
+      "imageUrl": "https://imgs.search.brave.com/-4Dp71OSPHUsMqPiKCpxcvaurWKMD-kPqNxaT66otRI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTg0/MjUzMzU1L3Bob3Rv/L2hpdGxlci1vbi12/YWNhdGlvbi1hdC1o/ZWlsaWdlbmRhbS1n/ZXJtYW55LTE5MzQu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PVFKNXBBeFh4RDFm/MF9zYVM1TzJ4NFV1/SUh6Z3dYZ01hZmdY/M1NoMFN1YXc9",
       "logoCompany": "https://media.istockphoto.com/id/184151928/photo/majestic-glossy-german-flag.webp?a=1&b=1&s=612x612&w=0&k=20&c=lzE2FAKP3S7xVpQ0HU_ieb2iIqem_BxNqCFIf0nOQYs=",
       "deskripsi": "Rentverse membantu saya menemukan rumah sewa yang sempurna dalam hitungan hari. Prosesnya cepat dan timnya sangat responsif.",
       "namaCompany": "Acme Corp"
@@ -11,7 +11,7 @@
     {
       "id": 2,
       "nama": "Rizky Pratama",
-      "imageUrl": "https://imgs.search.brave.com/RZKcTsE_Dp6DKOp6jpTZ2AbPpAmQmJkvWI13wUNnROc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRpYS5nZXR0eWltYWdlcy5jb20vaWQvNTM0MDE3NTYvcGhvdG8vdW5zcGVjaWZpZWQtYXVzdHJpYW4tYm9ybi1nZXJtYW4tbmF6aS1kaWN0YXRvci1hZG9sZi1oaXRsZXItY29sb3VyaXplZC1waG90by5qcGc_cz02MTJ4NjEyJnc9MCZrPTIwJmM9eUtJdDBXQWkzQUgzS0cyNXlmM293RkUtM1kwLV9QVkteeU5wOGt1UkJrMD0",
+      "imageUrl": "https://imgs.search.brave.com/-4Dp71OSPHUsMqPiKCpxcvaurWKMD-kPqNxaT66otRI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTg0/MjUzMzU1L3Bob3Rv/L2hpdGxlci1vbi12/YWNhdGlvbi1hdC1o/ZWlsaWdlbmRhbS1n/ZXJtYW55LTE5MzQu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PVFKNXBBeFh4RDFm/MF9zYVM1TzJ4NFV1/SUh6Z3dYZ01hZmdY/M1NoMFN1YXc9",
       "logoCompany": "https://media.istockphoto.com/id/184151928/photo/majestic-glossy-german-flag.webp?a=1&b=1&s=612x612&w=0&k=20&c=lzE2FAKP3S7xVpQ0HU_ieb2iIqem_BxNqCFIf0nOQYs=",
       "deskripsi": "Platform yang intuitif dan pilihan propertinya banyak. Sangat direkomendasikan untuk pencari properti pertama kali.",
       "namaCompany": "Metro Living"
@@ -19,7 +19,7 @@
     {
       "id": 3,
       "nama": "Sofia Martinez",
-      "imageUrl": "https://imgs.search.brave.com/RZKcTsE_Dp6DKOp6jpTZ2AbPpAmQmJkvWI13wUNnROc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRpYS5nZXR0eWltYWdlcy5jb20vaWQvNTM0MDE3NTYvcGhvdG8vdW5zcGVjaWZpZWQtYXVzdHJpYW4tYm9ybi1nZXJtYW4tbmF6aS1kaWN0YXRvci1hZG9sZi1oaXRsZXItY29sb3VyaXplZC1waG90by5qcGc_cz02MTJ4NjEyJnc9MCZrPTIwJmM9eUtJdDBXQWkzQUgzS0cyNXlmM293RkUtM1kwLV9QVkteeU5wOGt1UkJrMD0",
+      "imageUrl": "https://imgs.search.brave.com/-4Dp71OSPHUsMqPiKCpxcvaurWKMD-kPqNxaT66otRI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTg0/MjUzMzU1L3Bob3Rv/L2hpdGxlci1vbi12/YWNhdGlvbi1hdC1o/ZWlsaWdlbmRhbS1n/ZXJtYW55LTE5MzQu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PVFKNXBBeFh4RDFm/MF9zYVM1TzJ4NFV1/SUh6Z3dYZ01hZmdY/M1NoMFN1YXc9",
       "logoCompany": "https://media.istockphoto.com/id/184151928/photo/majestic-glossy-german-flag.webp?a=1&b=1&s=612x612&w=0&k=20&c=lzE2FAKP3S7xVpQ0HU_ieb2iIqem_BxNqCFIf0nOQYs=",
       "deskripsi": "Layanan pelanggan yang ramah dan informatif. Saya merasa didampingi selama seluruh proses sewa.",
       "namaCompany": "Nova Properties"
@@ -27,7 +27,15 @@
     {
       "id": 4,
       "nama": "Andi Wijaya",
-      "imageUrl": "https://imgs.search.brave.com/RZKcTsE_Dp6DKOp6jpTZ2AbPpAmQmJkvWI13wUNnROc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRpYS5nZXR0eWltYWdlcy5jb20vaWQvNTM0MDE3NTYvcGhvdG8vdW5zcGVjaWZpZWQtYXVzdHJpYW4tYm9ybi1nZXJtYW4tbmF6aS1kaWN0YXRvci1hZG9sZi1oaXRsZXItY29sb3VyaXplZC1waG90by5qcGc_cz02MTJ4NjEyJnc9MCZrPTIwJmM9eUtJdDBXQWkzQUgzS0cyNXlmM293RkUtM1kwLV9QVkteeU5wOGt1UkJrMD0",
+      "imageUrl": "https://imgs.search.brave.com/-4Dp71OSPHUsMqPiKCpxcvaurWKMD-kPqNxaT66otRI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTg0/MjUzMzU1L3Bob3Rv/L2hpdGxlci1vbi12/YWNhdGlvbi1hdC1o/ZWlsaWdlbmRhbS1n/ZXJtYW55LTE5MzQu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PVFKNXBBeFh4RDFm/MF9zYVM1TzJ4NFV1/SUh6Z3dYZ01hZmdY/M1NoMFN1YXc9",
+      "logoCompany": "https://media.istockphoto.com/id/184151928/photo/majestic-glossy-german-flag.webp?a=1&b=1&s=612x612&w=0&k=20&c=lzE2FAKP3S7xVpQ0HU_ieb2iIqem_BxNqCFIf0nOQYs=",
+      "deskripsi": "Fitur pencarian sangat powerful — saya bisa menemukan properti sesuai budget dan lokasi yang saya mau.",
+      "namaCompany": "Orbit Realty"
+    },
+        {
+      "id": 5,
+      "nama": "Andi Wijaya",
+      "imageUrl": "https://imgs.search.brave.com/-4Dp71OSPHUsMqPiKCpxcvaurWKMD-kPqNxaT66otRI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTg0/MjUzMzU1L3Bob3Rv/L2hpdGxlci1vbi12/YWNhdGlvbi1hdC1o/ZWlsaWdlbmRhbS1n/ZXJtYW55LTE5MzQu/anBnP3M9NjEyeDYx/MiZ3PTAmaz0yMCZj/PVFKNXBBeFh4RDFm/MF9zYVM1TzJ4NFV1/SUh6Z3dYZ01hZmdY/M1NoMFN1YXc9",
       "logoCompany": "https://media.istockphoto.com/id/184151928/photo/majestic-glossy-german-flag.webp?a=1&b=1&s=612x612&w=0&k=20&c=lzE2FAKP3S7xVpQ0HU_ieb2iIqem_BxNqCFIf0nOQYs=",
       "deskripsi": "Fitur pencarian sangat powerful — saya bisa menemukan properti sesuai budget dan lokasi yang saya mau.",
       "namaCompany": "Orbit Realty"

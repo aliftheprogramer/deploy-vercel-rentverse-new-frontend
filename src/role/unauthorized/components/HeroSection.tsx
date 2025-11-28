@@ -57,7 +57,7 @@ export const HeroSection = () => {
       {/* Background Image & Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=2768&auto=format&fit=crop" 
+          src="/headerhome.png"
           alt="Modern Kitchen"
           className="w-full h-full object-cover"
         />

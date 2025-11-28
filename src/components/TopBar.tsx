@@ -9,13 +9,7 @@ export const TopBar = () => {
       
       {/* --- LOGO SECTION --- */}
       <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-        {/* Icon Logo Sederhana (Mirip Geometris di gambar) */}
-        <div className="w-8 h-8 bg-gradient-to-tr from-teal-500 to-cyan-400 rounded-lg transform rotate-45 flex items-center justify-center shadow-lg">
-          <div className="w-3 h-3 bg-white rounded-full" />
-        </div>
-        <span className="text-xl font-extrabold tracking-wider text-slate-800">
-          RENTVERSE
-        </span>
+        <img src="/metairflow-logo.png" alt="Metairflow" className="h-18" />
       </div>
 
       {/* --- CENTER NAVIGATION (Desktop Only) --- */}
