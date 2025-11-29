@@ -12,6 +12,11 @@ import LoginPage from './features/auth/pages/LoginPage';
 import { RegisterPage } from './features/auth/pages/RegisterPage';
 import MainPages from './role/unauthorized/main/MainPages';
 
+// Protected / authorized container and guards
+import { ProtectedRoute } from './components/ProtectedRoute';
+import MainContainerAuthorized from './role/all/MainContainerAuthorized';
+import ProfilePages from './role/all/ProfilePages';
+
 function App() {
   return (
     <BrowserRouter>
@@ -21,6 +26,13 @@ function App() {
           <Route path="/" element={<MainPages />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+        </Route>
+
+        {/* Routes for authenticated users */}
+        <Route element={<ProtectedRoute allowedRoles={["tenant", "owner", "admin"]} />}>
+          <Route path=":role/:username/*" element={<MainContainerAuthorized />}>
+            <Route index element={<ProfilePages />} />
+          </Route>
         </Route>
 
         {/* Tangkap URL ngawur (404) -> lempar ke root welcome */}

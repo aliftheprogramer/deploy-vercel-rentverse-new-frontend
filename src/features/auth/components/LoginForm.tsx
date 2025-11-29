@@ -2,6 +2,7 @@
 import { TextField } from './TextField';
 import { useNavigate } from 'react-router-dom';
 import { mockAuth } from '../api/mockAuth';
+import dummy from '../../../data/DummyAuthToken.json';
 
 interface LoginFormProps {
   onSwitchMode: () => void;
@@ -17,11 +18,21 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
     const password = String(fd.get('password') || '');
     try {
       const res = await mockAuth.login(email, password);
-      // save token + role to localStorage for routing guards
+      // save token to localStorage for routing guards
       localStorage.setItem('token', res.token);
-      localStorage.setItem('role', String(res.role));
-      // persist fullname for sidebar display if available
-      const returnedFullname = (res as { fullname?: string }).fullname;
+
+      // Ensure role is persisted. Prefer server response, fallback to seed lookup by email.
+      const returnedRole = (res as { role?: string }).role ||
+        ((dummy as { users?: { email: string; role?: string; fullname?: string }[] }).users?.find((u) => u.email.toLowerCase() === email.toLowerCase())?.role) || '';
+      if (returnedRole) {
+        localStorage.setItem('role', String(returnedRole));
+      } else {
+        localStorage.removeItem('role');
+      }
+
+      // persist fullname for sidebar display if available (from response or seed)
+      const returnedFullname = (res as { fullname?: string }).fullname ||
+        ((dummy as { users?: { email: string; role?: string; fullname?: string }[] }).users?.find((u) => u.email.toLowerCase() === email.toLowerCase())?.fullname) || '';
       if (returnedFullname) {
         localStorage.setItem('userName', String(returnedFullname));
       } else {

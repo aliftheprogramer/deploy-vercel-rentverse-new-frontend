@@ -1,6 +1,7 @@
-// src/role/unauthorized/components/UserSidebar.tsx
+// src/features/auth/components/UserSidebar.tsx
 
 import React from 'react';
+import dummy from '../../../data/DummyAuthToken.json';
 import { LayoutDashboard, Home, List, Heart, Star, LogOut, Clock, Bell, PlusSquare } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -25,6 +26,17 @@ export const UserSidebar = ({ open, onClose, role, userProfile }: UserSidebarPro
 
   // Nama pengguna diambil dari props, atau dari localStorage jika tersedia
   const userName = userProfile?.name || localStorage.getItem('userName') || "Budi Singer";
+  // Pastikan role digunakan dari prop jika tersedia, jika tidak coba dari localStorage
+  // Jika masih kosong, coba cari role di seed `DummyAuthToken.json` berdasarkan fullname atau email
+  const seedUsers = (dummy as { users?: { email?: string; fullname?: string; role?: string }[] }).users || [];
+  const deriveRoleFromSeed = (nameOrEmail?: string) => {
+    if (!nameOrEmail) return undefined;
+    const needle = nameOrEmail.toLowerCase();
+    const found = seedUsers.find(u => (u.fullname || '').toLowerCase() === needle || (u.email || '').toLowerCase() === needle);
+    return found?.role;
+  };
+
+  const currentRole = role || localStorage.getItem('role') || deriveRoleFromSeed(userProfile?.name || localStorage.getItem('userName') || undefined) || '';
   // Avatar hardcoded - ganti dengan gambar avatar yang sesuai
   const avatarUrl = userProfile?.avatarUrl || "https://randomuser.me/api/portraits/men/1.jpg"; 
 
@@ -32,9 +44,9 @@ export const UserSidebar = ({ open, onClose, role, userProfile }: UserSidebarPro
   let sidebarItems: { label: string; to: string; Icon: React.ElementType }[] = [];
 
   // prefix non-main routes with role (e.g. /tenant/my-listing)
-  const rolePrefix = role ? `/${role}` : '';
+  const rolePrefix = currentRole ? `/${currentRole}` : '';
 
-  if (role === 'tenant') {
+  if (currentRole === 'tenant') {
     sidebarItems = [
       { label: 'Home', to: '/', Icon: Home },
       { label: 'My Listings', to: `${rolePrefix}/my-listing`, Icon: List },
@@ -43,7 +55,7 @@ export const UserSidebar = ({ open, onClose, role, userProfile }: UserSidebarPro
       { label: 'History', to: `${rolePrefix}/history`, Icon: Clock },
       { label: 'Notification', to: `${rolePrefix}/notifications`, Icon: Bell },
     ];
-  } else if (role === 'owner') {
+  } else if (currentRole === 'owner') {
     sidebarItems = [
       { label: 'Main', to: '/', Icon: Home },
       { label: 'Dashboard', to: `${rolePrefix}/dashboard`, Icon: LayoutDashboard },
@@ -110,7 +122,15 @@ export const UserSidebar = ({ open, onClose, role, userProfile }: UserSidebarPro
 
           {/* Bagian Profil Pengguna (nama diambil dari user yang login) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '15px', padding: '10px 0', borderBottom: '1px solid #eee', marginBottom: '15px' }}>
-            <button onClick={() => { navigate(`${role ? `/${role}` : ''}/profile`); onClose(); }} style={{ border: 'none', background: 'transparent', padding: 0, display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}>
+            <button
+              onClick={() => {
+                const prefix = currentRole ? `/${currentRole}` : '';
+                const encoded = encodeURIComponent(userName || '');
+                navigate(`${prefix}/${encoded}`);
+                onClose();
+              }}
+              style={{ border: 'none', background: 'transparent', padding: 0, display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
+            >
               <img 
                 src={avatarUrl} 
                 alt={userName} 
