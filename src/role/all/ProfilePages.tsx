@@ -106,7 +106,7 @@ const ProfilePages: React.FC = () => {
       </div>
 
       <p className="text-gray-600 mb-6 font-medium">
-        Just 2 more steps to complete your profile and start enjoying all our services.
+        Just 3 more steps to complete your profile and start enjoying all our services.
       </p>
 
       {/* --- CARD UTAMA: Profil Pengguna --- */}
