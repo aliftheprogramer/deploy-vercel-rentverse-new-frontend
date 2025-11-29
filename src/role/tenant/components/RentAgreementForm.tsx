@@ -5,6 +5,19 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import propertyData from '../../../data/Property.json';
 import dummy from '../../../data/DummyAuthToken.json';
 
+type PropType = {
+  id: string;
+  title?: string;
+  address?: string;
+  listingType?: string;
+  price?: { amount?: number; currency?: string; period?: string };
+  specs?: { bedrooms?: number; bathrooms?: number; area?: number; areaUnit?: string; propertyType?: string };
+  description?: string;
+  features?: string[];
+  images?: string[];
+  owner?: { fullname?: string; email?: string };
+};
+
 // --- Komponen Pembantu untuk Input Field ---
 // Menggunakan gaya input berbentuk pil (rounded corners)
 const InputField: React.FC<{
@@ -55,7 +68,7 @@ const InputField: React.FC<{
 // ------------------------------------------
 
 
-export const RentAgreementForm: React.FC = () => {
+export const RentAgreementForm: React.FC<{ initialProperty?: PropType; onClose?: () => void }> = ({ initialProperty, onClose }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const propertyId = searchParams.get('propertyId');
@@ -74,7 +87,7 @@ export const RentAgreementForm: React.FC = () => {
     owner?: { fullname?: string; email?: string };
   };
   const properties = (propertyData as { properties: PropType[] }).properties || [];
-  const property = properties.find(p => p.id === propertyId) || properties[0];
+  const property = (initialProperty as PropType) || properties.find(p => p.id === propertyId) || properties[0];
 
   // Get tenant data from localStorage or seed
   const token = localStorage.getItem('token');
@@ -262,6 +275,7 @@ export const RentAgreementForm: React.FC = () => {
             minWidth: '150px',
             transition: 'background-color 0.2s',
           }}
+          onClick={() => (onClose ? onClose() : navigate(-1))}
           onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#F3F4F6'}
           onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'white'}
         >
