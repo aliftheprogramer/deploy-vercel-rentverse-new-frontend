@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { TopBar } from '../components/TopBar';
-import { FooterCustom } from '../components/FooterCustom';
-import { UserSidebar } from '../components/UserSidebar'; 
+import { TopBar } from '../../../features/auth/components/TopBar';
+import { FooterCustom } from '../../../features/auth/components/FooterCustom';
+import { UserSidebar } from '../../../features/auth/components/UserSidebar'; 
 
 import { WelcomePages } from '../screen/WelcomePages';
 import { RentPages } from '../screen/RentPages';
