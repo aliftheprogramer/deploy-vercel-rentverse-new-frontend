@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { ArrowLeft, BedDouble, Bath, SquareDashed, Calendar, MapPin } from 'lucide-react';
+import Modal from '../../../../components/Modal';
+import RentAgreementForm from '../../../tenant/components/RentAgreementForm';
 
 interface Property {
   id: string;
@@ -26,6 +29,7 @@ interface DetailPropertyProps {
 }
 
 export const DetailProperty = ({ property, onBack }: DetailPropertyProps) => {
+  const [showModal, setShowModal] = useState(false);
   
   const formatPrice = (amount: number) => {
     return new Intl.NumberFormat('id-ID').format(amount);
@@ -34,6 +38,7 @@ export const DetailProperty = ({ property, onBack }: DetailPropertyProps) => {
   const priceDisplay = `${property.price.currency}${formatPrice(property.price.amount)}${property.price.period ? `/${property.price.period}` : ''}`;
 
   return (
+    <>
     <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
       
       <button 
@@ -60,12 +65,15 @@ export const DetailProperty = ({ property, onBack }: DetailPropertyProps) => {
 
           {/* CTA */}
           <div>
-            <button className="w-full sm:w-auto flex items-center justify-between gap-6 bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold py-3 px-6 rounded-full border border-gray-300 transition-all group shadow-sm">
-              <span>Contact for booking</span>
-              <div className="bg-teal-400 p-2 rounded-full text-white group-hover:bg-teal-500 transition-colors">
-                  <Calendar className="w-5 h-5" />
-              </div>
-            </button>
+            <button
+              onClick={() => setShowModal(true)}
+              className="w-full sm:w-auto flex items-center justify-between gap-6 bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold py-3 px-6 rounded-full border border-gray-300 transition-all group shadow-sm"
+            >
+                <span>Contact for booking</span>
+                <div className="bg-teal-400 p-2 rounded-full text-white group-hover:bg-teal-500 transition-colors">
+                    <Calendar className="w-5 h-5" />
+                </div>
+              </button>
           </div>
 
           {/* Specs */}
@@ -170,5 +178,11 @@ export const DetailProperty = ({ property, onBack }: DetailPropertyProps) => {
 
       </div>
     </div>
+    {showModal && (
+      <Modal onClose={() => setShowModal(false)}>
+        <RentAgreementForm initialProperty={property} onClose={() => setShowModal(false)} />
+      </Modal>
+    )}
+    </>
   );
 };
