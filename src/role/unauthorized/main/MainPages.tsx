@@ -27,7 +27,7 @@ export const MainPages = () => {
     <div className="min-h-screen bg-[#F9F9F9] font-sans text-gray-900 selection:bg-teal-100 selection:text-teal-900">
       <TopBar onChangeScreen={(s) => setActive(s)} activeScreen={active} />
 
-      <div className="pt-28">
+      <div className="pt-8">
         {renderScreen()}
       </div>
 
