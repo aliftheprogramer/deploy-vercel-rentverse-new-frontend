@@ -16,12 +16,18 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
+    const fullname = String(fd.get('fullname') || '').trim();
     const email = String(fd.get('email') || '').trim();
     const password = String(fd.get('password') || '');
     try {
-      const res = await mockAuth.register({ email, password, role });
+      const res = await mockAuth.register({ email, password, role, fullname });
       localStorage.setItem('token', res.token);
       localStorage.setItem('role', String(res.role));
+      // persist fullname for sidebar display
+      const returnedFullname = (res as { fullname?: string }).fullname;
+      if (returnedFullname) {
+        localStorage.setItem('userName', String(returnedFullname));
+      }
       // notify other components in this tab about auth change
       window.dispatchEvent(new Event('authChanged'));
       navigate('/');

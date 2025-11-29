@@ -6,21 +6,24 @@
 			"email": "tenant@example.com",
 			"password": "tenant123",
 			"role": "tenant",
-			"token": "token-tenant-abc123"
+			"token": "token-tenant-abc123",
+			"fullname": "Budi Singer"
 		},
 		{
 			"id": "user-owner-1",
 			"email": "owner@example.com",
 			"password": "owner123",
 			"role": "owner",
-			"token": "token-owner-def456"
+			"token": "token-owner-def456",
+			"fullname": "Siti Rahma"
 		},
 		{
 			"id": "user-admin-1",
 			"email": "admin@example.com",
 			"password": "admin123",
 			"role": "admin",
-			"token": "token-admin-xyz789"
+			"token": "token-admin-xyz789",
+			"fullname": "Admin User"
 		}
 	]
 }

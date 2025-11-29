@@ -8,6 +8,7 @@ interface UserRecord {
   password: string;
   role: Role | string;
   token: string;
+  fullname?: string;
 }
 
 // Type for the JSON seed file to avoid `any` casts
@@ -27,7 +28,7 @@ export const mockAuth = {
     if (!user) {
       throw new Error('Invalid credentials');
     }
-    return { token: user.token, role: user.role, id: user.id };
+    return { token: user.token, role: user.role, id: user.id, fullname: user.fullname };
   },
 
   register: async (payload: { email: string; password: string; fullname?: string; role?: Role | string }) => {
@@ -40,9 +41,10 @@ export const mockAuth = {
       password: payload.password,
       role: payload.role || 'tenant',
       token: `token-${Math.random().toString(36).slice(2,10)}`,
+      fullname: payload.fullname || '',
     };
     users.push(newUser);
-    return { token: newUser.token, role: newUser.role, id: newUser.id };
+    return { token: newUser.token, role: newUser.role, id: newUser.id, fullname: newUser.fullname };
   }
 };
 

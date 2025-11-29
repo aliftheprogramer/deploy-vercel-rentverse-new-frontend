@@ -20,6 +20,13 @@ export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
       // save token + role to localStorage for routing guards
       localStorage.setItem('token', res.token);
       localStorage.setItem('role', String(res.role));
+      // persist fullname for sidebar display if available
+      const returnedFullname = (res as { fullname?: string }).fullname;
+      if (returnedFullname) {
+        localStorage.setItem('userName', String(returnedFullname));
+      } else {
+        localStorage.removeItem('userName');
+      }
       // notify other components in this tab about auth change
       window.dispatchEvent(new Event('authChanged'));
       // redirect to homepage for now
