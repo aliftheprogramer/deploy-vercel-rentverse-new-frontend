@@ -1,9 +1,14 @@
 // src/components/TopBar.tsx
-import { useNavigate, NavLink } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import UserSidebar from './UserSidebar';
 
-export const TopBar = () => {
+interface TopBarProps {
+  onChangeScreen?: (screen: 'welcome' | 'rent' | 'buy' | 'sell') => void;
+  activeScreen?: 'welcome' | 'rent' | 'buy' | 'sell';
+}
+
+export const TopBar = ({ onChangeScreen, activeScreen }: TopBarProps) => {
   const navigate = useNavigate();
   const [isAuth, setIsAuth] = useState<boolean>(() => Boolean(localStorage.getItem('token')));
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -32,46 +37,30 @@ export const TopBar = () => {
 
         {/* 2. CENTER NAVIGATION (Desktop Only) */}
         <div className="hidden md:flex items-center gap-8">
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              isActive
-                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
-                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
-            }
+          <button
+            onClick={() => onChangeScreen ? onChangeScreen('welcome') : navigate('/')}
+            className={`${activeScreen === 'welcome' ? 'text-[#03E7AF] font-bold' : 'text-gray-500 font-medium'} text-base hover:text-teal-500 transition-colors`}
           >
             Home
-          </NavLink>
-          <NavLink
-            to="/rent"
-            className={({ isActive }) =>
-              isActive
-                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
-                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
-            }
+          </button>
+          <button
+            onClick={() => onChangeScreen ? onChangeScreen('rent') : navigate('/rent')}
+            className={`${activeScreen === 'rent' ? 'text-[#03E7AF] font-bold' : 'text-gray-500 font-medium'} text-base hover:text-teal-500 transition-colors`}
           >
             Rent
-          </NavLink>
-          <NavLink
-            to="/buy"
-            className={({ isActive }) =>
-              isActive
-                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
-                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
-            }
+          </button>
+          <button
+            onClick={() => onChangeScreen ? onChangeScreen('buy') : navigate('/buy')}
+            className={`${activeScreen === 'buy' ? 'text-[#03E7AF] font-bold' : 'text-gray-500 font-medium'} text-base hover:text-teal-500 transition-colors`}
           >
             Buy
-          </NavLink>
-          <NavLink
-            to="/sell"
-            className={({ isActive }) =>
-              isActive
-                ? 'text-[#03E7AF] font-bold text-base hover:text-teal-600 transition-colors'
-                : 'text-gray-500 font-medium text-base hover:text-teal-500 transition-colors'
-            }
+          </button>
+          <button
+            onClick={() => onChangeScreen ? onChangeScreen('sell') : navigate('/sell')}
+            className={`${activeScreen === 'sell' ? 'text-[#03E7AF] font-bold' : 'text-gray-500 font-medium'} text-base hover:text-teal-500 transition-colors`}
           >
             Sell
-          </NavLink>
+          </button>
         </div>
 
       </div> 

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { TopBar } from '../components/TopBar';
-import { FooterCustom } from '../components/FooterCustom';
+// Content-only Buy screen. TopBar and Footer are provided by `MainPages` container.
 import { HeroSectionListProperty } from '../components/property/HeroSectionListProperty';
 import { ItemProperty, type Property } from '../components/property/ItemProperty';
 import { DetailProperty } from '../components/property/DetailProperty';
@@ -20,7 +19,6 @@ export const BuyPages = () => {
 
 	return (
 		<div className="min-h-screen bg-gray-50 font-sans text-gray-900 pb-20">
-			<TopBar />
 
 			{/* Hero hanya muncul jika belum memilih property */}
 			{!selectedProperty && (
@@ -53,7 +51,6 @@ export const BuyPages = () => {
 				</div>
 			</main>
 
-			<FooterCustom />
 		</div>
 	);
 };
