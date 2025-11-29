@@ -1,19 +1,44 @@
 // src/features/auth/components/LoginForm.tsx
 import { TextField } from './TextField';
+import { useNavigate } from 'react-router-dom';
+import { mockAuth } from '../api/mockAuth';
 
 interface LoginFormProps {
   onSwitchMode: () => void;
 }
 
 export const LoginForm = ({ onSwitchMode }: LoginFormProps) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get('email') || '').trim();
+    const password = String(fd.get('password') || '');
+    try {
+      const res = await mockAuth.login(email, password);
+      // save token + role to localStorage for routing guards
+      localStorage.setItem('token', res.token);
+      localStorage.setItem('role', String(res.role));
+      // notify other components in this tab about auth change
+      window.dispatchEvent(new Event('authChanged'));
+      // redirect to homepage for now
+      navigate('/');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      alert(message || 'Login failed');
+    }
+  };
+
   return (
-    <form className="flex flex-col gap-5 w-full max-w-md mx-auto">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full max-w-md mx-auto">
       <h2 className="text-3xl font-bold text-gray-900 text-center mb-6">Welcome Back</h2>
 
-      <TextField label="Email" placeholder="budi.siregar@gmail.com" type="email" />
-      <TextField label="Password" placeholder="*****************" isPassword />
+      <TextField name="email" label="Email" placeholder="tenant@example.com" type="email" />
+      <TextField name="password" label="Password" placeholder="*****************" isPassword />
 
       <button
+        type="submit"
         className="w-full hover:opacity-90 text-white font-bold py-3 rounded-full transition-colors mt-4"
         style={{ background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' }}
       >

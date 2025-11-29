@@ -1,9 +1,22 @@
 // src/components/TopBar.tsx
 import { useNavigate, NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import UserSidebar from './UserSidebar';
 
 export const TopBar = () => {
   const navigate = useNavigate();
+  const [isAuth, setIsAuth] = useState<boolean>(() => Boolean(localStorage.getItem('token')));
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  useEffect(() => {
+    const update = () => setIsAuth(Boolean(localStorage.getItem('token')));
+    window.addEventListener('storage', update);
+    window.addEventListener('authChanged', update as EventListener);
+    return () => {
+      window.removeEventListener('storage', update);
+      window.removeEventListener('authChanged', update as EventListener);
+    };
+  }, []);
   return (
     <nav className="w-full h-[80px] flex items-center justify-between px-6 md:px-12 bg-white/80 backdrop-blur-md border-b border-gray-100 fixed top-0 left-0 z-50">
       
@@ -67,33 +80,56 @@ export const TopBar = () => {
 
       {/* --- RIGHT SIDE: ACTION BUTTONS (Desktop Only) --- */}
       <div className="hidden md:flex items-center gap-4">
-        {/* Tombol Login */}
-        <button 
-          onClick={() => navigate('/login')}
-          className="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-teal-400 to-cyan-500 text-white text-sm font-semibold shadow-md hover:shadow-lg hover:brightness-105 transition-all duration-300"
-        >
-          <ArrowUpRightIcon className="text-white" />
-          Login
-        </button>
+        {isAuth ? (
+          <button
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
+            className="p-3 rounded-full hover:bg-gray-100"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-700" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        ) : (
+          <>
+            {/* Tombol Login */}
+            <button 
+              onClick={() => navigate('/login')}
+              className="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-teal-400 to-cyan-500 text-white text-sm font-semibold shadow-md hover:shadow-lg hover:brightness-105 transition-all duration-300"
+            >
+              <ArrowUpRightIcon className="text-white" />
+              Login
+            </button>
 
-        {/* Tombol Register */}
-        <button 
-          onClick={() => navigate('/login')} 
-          className="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-gray-100 border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-200 hover:border-gray-300 transition-all duration-300"
-        >
-          <ArrowUpRightIcon className="text-gray-500 group-hover:text-gray-700" />
-          Register
-        </button>
+            {/* Tombol Register */}
+            <button 
+              onClick={() => navigate('/login')} 
+              className="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-gray-100 border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-200 hover:border-gray-300 transition-all duration-300"
+            >
+              <ArrowUpRightIcon className="text-gray-500 group-hover:text-gray-700" />
+              Register
+            </button>
+          </>
+        )}
       </div>
 
       {/* --- MOBILE MENU BUTTON (Mobile Only) --- */}
       <div className="md:hidden">
-        <button className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+        <button
+          className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg"
+          onClick={() => {
+            if (isAuth) setSidebarOpen(true);
+            else navigate('/login');
+          }}
+        >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
           </svg>
         </button>
       </div>
+
+      {/* Sidebar instance */}
+      <UserSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
     </nav>
   );
 };

@@ -1,0 +1,26 @@
+
+{
+	"users": [
+		{
+			"id": "user-tenant-1",
+			"email": "tenant@example.com",
+			"password": "tenant123",
+			"role": "tenant",
+			"token": "token-tenant-abc123"
+		},
+		{
+			"id": "user-owner-1",
+			"email": "owner@example.com",
+			"password": "owner123",
+			"role": "owner",
+			"token": "token-owner-def456"
+		},
+		{
+			"id": "user-admin-1",
+			"email": "admin@example.com",
+			"password": "admin123",
+			"role": "admin",
+			"token": "token-admin-xyz789"
+		}
+	]
+}

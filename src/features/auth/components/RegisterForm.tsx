@@ -1,6 +1,8 @@
 // src/features/auth/components/RegisterForm.tsx
 import { useState } from 'react';
 import { TextField } from './TextField';
+import { mockAuth } from '../api/mockAuth';
+import { useNavigate } from 'react-router-dom';
 
 interface RegisterFormProps {
   onSwitchMode: () => void; // Fungsi untuk pindah ke Login
@@ -9,14 +11,33 @@ interface RegisterFormProps {
 export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
   const [role, setRole] = useState<'tenant' | 'owner'>('tenant');
   const [agreed, setAgreed] = useState(false); // State untuk checkbox custom
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get('email') || '').trim();
+    const password = String(fd.get('password') || '');
+    try {
+      const res = await mockAuth.register({ email, password, role });
+      localStorage.setItem('token', res.token);
+      localStorage.setItem('role', String(res.role));
+      // notify other components in this tab about auth change
+      window.dispatchEvent(new Event('authChanged'));
+      navigate('/');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      alert(message || 'Register failed');
+    }
+  };
 
   return (
-    <form className="flex flex-col gap-5 w-full max-w-md mx-auto">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full max-w-md mx-auto">
       <h2 className="text-3xl font-bold text-gray-900 text-center mb-2">Register Now</h2>
 
       {/* Input Nama & Email */}
-      <TextField label="Fullname" placeholder="Budi Siregar" type="text" />
-      <TextField label="Email" placeholder="budi.siregar@gmail.com" type="email" />
+      <TextField name="fullname" label="Fullname" placeholder="Budi Siregar" type="text" />
+      <TextField name="email" label="Email" placeholder="budi.siregar@gmail.com" type="email" />
 
       {/* --- Role Selection (Bullet Full Fill) --- */}
 {/* --- Role Selection (Solid Full Color Bullet) --- */}
@@ -70,8 +91,8 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
         </p>
       </div>
       {/* Input Password */}
-      <TextField label="Password" placeholder="*****************" isPassword />
-      <TextField label="Confirm Password" placeholder="*****************" isPassword />
+      <TextField name="password" label="Password" placeholder="*****************" isPassword />
+      <TextField name="confirmPassword" label="Confirm Password" placeholder="*****************" isPassword />
 
       {/* --- Checkbox Terms (Custom Full Fill) --- */}
       <div className="flex items-start gap-3 mt-2">
@@ -110,6 +131,7 @@ export const RegisterForm = ({ onSwitchMode }: RegisterFormProps) => {
 
       {/* Tombol Next */}
       <button
+        type="submit"
         className="w-full hover:opacity-90 text-white font-bold py-3 rounded-full transition-colors mt-2"
         style={{ background: 'linear-gradient(90deg, #03E7AF 0%, #0DA3F3 100%)' }}
       >

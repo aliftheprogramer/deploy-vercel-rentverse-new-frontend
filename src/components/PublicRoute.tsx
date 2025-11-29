@@ -1,18 +1,23 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
 export const PublicRoute = () => {
   const token = localStorage.getItem('token');
   const role = localStorage.getItem('role');
+  const location = useLocation();
 
-  // Jika punya token, kita arahkan langsung ke dashboard yang sesuai
-  if (token) {
-    if (role === 'admin') return <Navigate to="/admin" replace />;
-    if (role === 'owner') return <Navigate to="/owner" replace />;
-    if (role === 'tenant') return <Navigate to="/tenant" replace />;
+  // Allow authenticated users to access public pages (like welcome, rent, buy, sell).
+  // But if an authenticated user attempts to open auth pages (/login or /register),
+  // redirect them to their dashboard instead.
+  const isAuthPage = location.pathname === '/login' || location.pathname === '/register';
+
+  if (token && isAuthPage) {
+    if (role === 'admin') return <Navigate to="/" replace />;
+    if (role === 'owner') return <Navigate to="/" replace />;
+    if (role === 'tenant') return <Navigate to="/" replace />;
     // Default fallback
     return <Navigate to="/" replace />;
   }
 
-  // Jika TIDAK punya token, silakan akses halaman Login/Register
+  // Otherwise, let the user view public pages regardless of auth state.
   return <Outlet />;
 };
