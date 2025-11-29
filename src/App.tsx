@@ -8,7 +8,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 // Import Guards
 
 import { PublicRoute } from './components/PublicRoute'; // <--- Import baru
-import LoginPage from './features/auth/pages/LoginPage';
+import LoginPage from './features/auth/components/LoginPage';
 import { RegisterPage } from './features/auth/pages/RegisterPage';
 import MainPages from './role/unauthorized/main/MainPages';
 

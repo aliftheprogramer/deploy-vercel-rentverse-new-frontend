@@ -1,26 +1,164 @@
-import React from 'react';
-import { useParams } from 'react-router-dom';
+//src/role/all/ProfilePages.tsx
+
+// src/role/all/ProfilePages.tsx
+
+import React, { useState } from 'react';
+import { useParams} from 'react-router-dom';
+import dummy from '../../data/DummyAuthToken.json';
+
+// Presentational components using Tailwind classes
+const CardSection: React.FC<{ title: string; description: string; buttonText: string }> = ({
+  title,
+  description,
+  buttonText,
+}) => (
+  <div className="bg-white rounded-lg shadow p-6 mt-5 text-center">
+    <h3 className="text-lg font-semibold mb-2">{title}</h3>
+    <p className="text-sm text-gray-600 mb-4 px-4">{description}</p>
+    <button
+      className="mt-2 inline-block bg-gradient-to-r from-teal-400 to-cyan-400 text-white font-semibold py-2 px-6 rounded-full shadow-md"
+    >
+      {buttonText}
+    </button>
+  </div>
+);
+
+const InputField: React.FC<{ label: string; value: string; editable?: boolean }> = ({ label, value, editable = false }) => (
+  <div className="flex-1 min-w-[45%]">
+    <label className="text-xs text-gray-500 block mb-1">{label}</label>
+    <div className="bg-gray-100 p-3 rounded-md flex justify-between items-center">
+      <span className="text-gray-800 font-medium">{value}</span>
+      {editable && (
+        <button className="text-teal-400 font-semibold ml-3">Edit</button>
+      )}
+    </div>
+  </div>
+);
 
 const ProfilePages: React.FC = () => {
   const params = useParams();
-  const role = params.role || localStorage.getItem('role') || 'guest';
-  const username = params.username || localStorage.getItem('userName') || 'Unknown User';
+
+  // Determine username (from URL param or localStorage)
+  const rawUsername = params.username ? decodeURIComponent(params.username) : (localStorage.getItem('userName') || '');
+
+  // Lookup seed users
+  const seedUsers = (dummy as { users?: { id?: string; email?: string; fullname?: string; role?: string }[] }).users || [];
+  const matched = seedUsers.find(u => {
+    if (!u) return false;
+    const fullname = (u.fullname || '').toLowerCase();
+    const email = (u.email || '').toLowerCase();
+    const needle = (rawUsername || '').toLowerCase();
+    return fullname === needle || email === needle;
+  });
+
+  // derive displayed fields from seed or localStorage as fallback
+  const fullname = matched?.fullname || localStorage.getItem('userName') || 'Unknown User';
+  const email = matched?.email || localStorage.getItem('email') || '';
+  // prefer explicit stored avatar, otherwise try seed avatar path (may not exist)
+  const storedAvatar = localStorage.getItem('avatarUrl') || '';
+  const citizenship = localStorage.getItem('citizenship') || 'Indonesia';
+
+  // split fullname into first + last (best-effort)
+  const nameParts = (fullname || '').split(' ').filter(Boolean);
+  let firstName = '';
+  let lastName = '';
+  if (nameParts.length > 1) {
+    firstName = nameParts.slice(0, -1).join(' ');
+    lastName = nameParts[nameParts.length - 1];
+  } else if (nameParts.length === 1) {
+    firstName = nameParts[0];
+    lastName = '';
+  } else {
+    // fallback: derive from username (rawUsername)
+    const userForName = rawUsername || '';
+    const unameParts = userForName
+      .replace(/@.*$/, '') // remove email domain if present
+      .split(/[._\-\s]+/)
+      .filter(Boolean);
+    firstName = unameParts.length ? unameParts[0] : 'Unknown';
+    lastName = unameParts.length > 1 ? unameParts.slice(1).join(' ') : '';
+  }
+
+  // compute initials for fallback avatar (use fullname first, then username)
+  const computeInitials = (name: string) => {
+    const parts = (name || '').split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'U';
+    if (parts.length === 1) return parts[0][0].toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  };
+  // choose display name for initials: prefer seed fullname, then stored userName, then raw username
+  const displayNameForInitials = matched?.fullname || localStorage.getItem('userName') || rawUsername || '';
+  const initials = computeInitials(displayNameForInitials);
+
+  // state to detect if the image failed to load -> fall back to initials
+  const [imgError, setImgError] = useState(false);
+  const avatarSrc = storedAvatar || (matched ? `/avatars/${matched.id}.png` : '');
+  const shouldShowImage = !imgError && Boolean(avatarSrc);
+
+  // (CardSection and InputField defined at module scope above)
 
   return (
-    <div style={{ padding: 24 }}>
-      <h1 style={{ fontSize: 24, fontWeight: 700 }}>{username}</h1>
-      <p style={{ color: '#666', marginTop: 8 }}>Role: {role}</p>
+    <div className="max-w-4xl mx-auto ">
 
-      <section style={{ marginTop: 20 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>About</h2>
-        <p style={{ color: '#444' }}>
-          This is a simple profile page placeholder. You can extend this component to show
-          user details, listings, or any other profile-related content.
-        </p>
-      </section>
+      {/* --- HEADER: My Profile --- */}
+      <div className="flex items-center mb-4">
+        <h1 className="text-2xl font-bold text-gray-900">My Profile</h1>
+      </div>
+
+      <p className="text-gray-600 mb-6 font-medium">
+        Just 2 more steps to complete your profile and start enjoying all our services.
+      </p>
+
+      {/* --- CARD UTAMA: Profil Pengguna --- */}
+      <div className="bg-white rounded-lg shadow p-6 mb-6 border-0">
+        {/* Avatar dan Edit Photo */}
+        <div className="flex items-center mb-5">
+          {shouldShowImage ? (
+            <img
+              src={avatarSrc}
+              alt="Profile Avatar"
+              onError={() => setImgError(true)}
+              className="w-16 h-16 rounded-full object-cover mr-4"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-full bg-teal-400 text-white flex items-center justify-center mr-4 text-lg font-bold">{initials}</div>
+          )}
+          <div>
+            <span className="text-teal-400 text-sm cursor-pointer">Edit profile photo</span>
+          </div>
+        </div>
+
+        {/* Input Fields */}
+        <div className="flex flex-wrap gap-5">
+          <InputField label="First & middle name" value={firstName} />
+          <InputField label="Last name" value={lastName} />
+          <InputField label="Email" value={email} editable={true} />
+          <InputField label="Country of citizenship" value={citizenship} />
+        </div>
+      </div>
+
+      {/* --- CARD VERIFIKASI IDENTITAS --- */}
+      <CardSection
+        title="Verify Your Identity"
+        description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
+        buttonText="Start verification"
+      />
+
+      {/* --- CARD VERIFIKASI NOMOR TELEPON --- */}
+      <CardSection
+        title="Verify Your Phone number"
+        description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
+        buttonText="Start verification"
+      />
+
+            <CardSection
+        title="Verify Your Email Address"
+        description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
+        buttonText="Start verification"
+      />
+
     </div>
   );
 };
 
 export default ProfilePages;
-// src/role/all/ProfilePages.tsx

@@ -36,9 +36,9 @@ const MainContainerAuthorized: React.FC = () => {
       </div>
 
       {/* Right content column */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '12px 18px', borderBottom: '1px solid #eee' }}>
-          {/* header intentionally minimal; logo removed as requested */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: '#EEEEEE' }}>
+        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '12px 18px' }}>
+          {/* header intentionally minimal; logo removed as requested. border removed to avoid top line above content */}
         </header>
 
         <main style={{ flex: 1, padding: 16 }}>
