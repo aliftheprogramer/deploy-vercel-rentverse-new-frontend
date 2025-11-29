@@ -1,14 +1,9 @@
-//src/role/tenant/components/RentAgreementForm.tsx
 // src/role/tenant/components/RentAgreementForm.tsx
 
 import React from 'react';
-import { Calendar } from 'lucide-react'; // Menggunakan ikon Calendar untuk input tanggal
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import propertyData from '../../../data/Property.json';
 import dummy from '../../../data/DummyAuthToken.json';
-
-// Data placeholder untuk simulasi
-
 
 // --- Komponen Pembantu untuk Input Field ---
 // Menggunakan gaya input berbentuk pil (rounded corners)
@@ -40,7 +35,7 @@ const InputField: React.FC<{
         type={type}
         value={value}
         placeholder={placeholder}
-        readOnly={autoFilled || type === 'date'} // Date input hanya menggunakan ikon kalender untuk input
+        readOnly={autoFilled && type !== 'date'} // Hanya readOnly jika autoFilled DAN bukan type="date"
         style={{
           flexGrow: 1,
           border: 'none',
@@ -49,6 +44,8 @@ const InputField: React.FC<{
           fontSize: '16px',
           color: autoFilled ? '#6B7280' : '#333',
           cursor: autoFilled ? 'default' : 'text',
+          // Gaya khusus untuk input date agar terlihat konsisten (terutama untuk menghilangkan ikon bawaan di beberapa browser)
+          ...(type === 'date' ? { WebkitAppearance: 'none', appearance: 'none' } : {}),
         }}
       />
       {icon && <div style={{ marginLeft: '10px', color: '#6B7280' }}>{icon}</div>}
@@ -99,7 +96,8 @@ export const RentAgreementForm: React.FC = () => {
   const ownerData = property?.owner || { fullname: '', email: '' };
 
   // State untuk form yang bisa diedit (Start Date dan Duration)
-  const [startDate, setStartDate] = React.useState('12/01/2025');
+  // Ubah format default tanggal ke yyyy-mm-dd untuk kompatibilitas input type="date"
+  const [startDate, setStartDate] = React.useState('2025-12-01'); 
   const [duration, setDuration] = React.useState('365'); // Durasi dalam Hari
 
   // Handler untuk mensimulasikan tombol Rent & Generate Agreement
@@ -165,7 +163,7 @@ export const RentAgreementForm: React.FC = () => {
         
         {/* Tanggal Mulai & Durasi */}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          {/* Start Date */}
+          {/* Start Date - Diubah menjadi type="date" untuk Calendar Picker native */}
           <div style={{ flex: 1, minWidth: '48%', marginBottom: '20px' }}>
              <label style={{ fontSize: '14px', fontWeight: 500, color: '#333', display: 'block', marginBottom: '8px' }}>
                 Start Date
@@ -178,13 +176,14 @@ export const RentAgreementForm: React.FC = () => {
                     border: '1px solid #D1D5DB',
                     borderRadius: '25px', 
                     padding: '10px 15px',
+                    // Gunakan padding 10px 20px jika input date terlihat terlalu pendek
                 }}
             >
                 <input
-                    type="text"
+                    // --- PERUBAHAN DI SINI: type="date" ---
+                    type="date" 
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    placeholder="mm/dd/yyyy"
                     style={{
                         flexGrow: 1,
                         border: 'none',
@@ -192,9 +191,16 @@ export const RentAgreementForm: React.FC = () => {
                         backgroundColor: 'transparent',
                         fontSize: '16px',
                         color: '#333',
+                        // Menyesuaikan tampilan agar ikon bawaan browser terlihat, 
+                        // tetapi tetap menggunakan gaya pil
+                        padding: '0', 
+                        // Tambahan CSS untuk mengatasi tampilan native yang berbeda
+                        WebkitAppearance: 'none',
+                        MozAppearance: 'none',
+                        appearance: 'none',
                     }}
                 />
-                <Calendar size={20} style={{ marginLeft: '10px', color: '#6B7280' }} />
+                {/* Ikon Calendar dari lucide-react DIHAPUS, karena input type="date" memilikinya */}
             </div>
           </div>
           
