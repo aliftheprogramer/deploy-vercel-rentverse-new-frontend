@@ -10,17 +10,21 @@ interface UserSidebarProps {
   onClose: () => void;
   role?: string | null; 
   userProfile?: { name: string; avatarUrl: string } | null;
+  position?: 'left' | 'right';
+  persistent?: boolean; // when true, render as a persistent left column (no overlay)
 }
 
-export const UserSidebar = ({ open, onClose, role, userProfile }: UserSidebarProps) => {
+export const UserSidebar = ({ open, onClose, role, userProfile, position = 'right', persistent = false }: UserSidebarProps) => {
   const navigate = useNavigate();
 
   React.useEffect(() => {
+    // Only attach escape listener for non-persistent (overlay) mode when open
+    if (persistent) return;
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open, onClose, persistent]);
 
   if (!open) return null;
 
@@ -93,21 +97,30 @@ export const UserSidebar = ({ open, onClose, role, userProfile }: UserSidebarPro
 
   return (
     <>
-      {/* Overlay - Tetap berfungsi untuk menutup sidebar */}
-      <div 
-        onClick={onClose} 
-        style={{ 
-          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
-          backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 40 
-        }} 
-      />
+      {/* Overlay - only for non-persistent (overlay) mode */}
+      {!persistent && (
+        <div 
+          onClick={onClose} 
+          style={{ 
+            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
+            backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 40 
+          }} 
+        />
+      )}
 
       {/* Sidebar panel (dari KANAN) */}
       <aside 
         style={{ 
-          position: 'fixed', top: 0, right: 0, bottom: 0, width: '300px', 
+          position: persistent ? 'relative' : 'fixed',
+          top: 0,
+          bottom: 0,
+          width: '300px', 
+          height: persistent ? '100vh' : undefined,
           backgroundColor: 'white', zIndex: 50, 
-          boxShadow: '-2px 0 5px rgba(0,0,0,0.1)' 
+          boxShadow: position === 'left' ? '2px 0 5px rgba(0,0,0,0.1)' : '-2px 0 5px rgba(0,0,0,0.1)',
+          left: position === 'left' ? 0 : undefined,
+          right: position === 'right' ? 0 : undefined,
+          overflow: 'auto'
         }}
       >
         <div style={{ padding: '20px', height: '100%', display: 'flex', flexDirection: 'column' }}>

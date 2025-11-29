@@ -1,10 +1,10 @@
 import React from 'react';
 import { Outlet, useNavigate, useParams } from 'react-router-dom';
-import { Menu } from 'lucide-react';
 import UserSidebar from '../../features/auth/components/UserSidebar';
 
 const MainContainerAuthorized: React.FC = () => {
-  const [sidebarOpen, setSidebarOpen] = React.useState(false);
+  // Sidebar always visible in authorized container
+  const sidebarOpen = true;
   const navigate = useNavigate();
   const params = useParams();
 
@@ -22,34 +22,29 @@ const MainContainerAuthorized: React.FC = () => {
   }, [navigate]);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 18px', borderBottom: '1px solid #eee' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <img src="/metairflow-logo.png" alt="logo" style={{ height: 32 }} />
-        </div>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'row' }}>
+      {/* Left persistent sidebar column */}
+      <div style={{ width: 300, flex: '0 0 300px' }}>
+        <UserSidebar
+          open={sidebarOpen}
+          onClose={() => { /* no-op for persistent */ }}
+          role={role}
+          userProfile={userName ? { name: userName, avatarUrl: '' } : undefined}
+          position="left"
+          persistent
+        />
+      </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open user menu"
-            style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: 8 }}
-          >
-            <Menu />
-          </button>
-        </div>
-      </header>
+      {/* Right content column */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '12px 18px', borderBottom: '1px solid #eee' }}>
+          {/* header intentionally minimal; logo removed as requested */}
+        </header>
 
-      <main style={{ flex: 1, padding: 16 }}>
-        {/* Render nested route content here (e.g., ProfilePages) */}
-        <Outlet />
-      </main>
-
-      <UserSidebar
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-        role={role}
-        userProfile={userName ? { name: userName, avatarUrl: '' } : undefined}
-      />
+        <main style={{ flex: 1, padding: 16 }}>
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 };
