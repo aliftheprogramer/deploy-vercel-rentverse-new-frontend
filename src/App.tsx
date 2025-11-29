@@ -15,7 +15,8 @@ import MainPages from './role/unauthorized/main/MainPages';
 // Protected / authorized container and guards
 import { ProtectedRoute } from './components/ProtectedRoute';
 import MainContainerAuthorized from './role/all/MainContainerAuthorized';
-import ProfilePages from './role/all/ProfilePages';
+import ProfilePages from './role/all/screen/ProfilePages';
+import VerificationIdentityPage from './role/all/screen/VerificationIdentityPage';
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
         <Route element={<ProtectedRoute allowedRoles={["tenant", "owner", "admin"]} />}>
           <Route path=":role/:username/*" element={<MainContainerAuthorized />}>
             <Route index element={<ProfilePages />} />
+            <Route path="verify-identity" element={<VerificationIdentityPage />} />
           </Route>
         </Route>
 

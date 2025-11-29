@@ -3,19 +3,21 @@
 // src/role/all/ProfilePages.tsx
 
 import React, { useState } from 'react';
-import { useParams} from 'react-router-dom';
-import dummy from '../../data/DummyAuthToken.json';
+import { useParams, useNavigate } from 'react-router-dom';
+import dummy from '../../../data/DummyAuthToken.json';
 
 // Presentational components using Tailwind classes
-const CardSection: React.FC<{ title: string; description: string; buttonText: string }> = ({
+const CardSection: React.FC<{ title: string; description: string; buttonText: string; onClick?: () => void }> = ({
   title,
   description,
   buttonText,
+  onClick,
 }) => (
   <div className="bg-white rounded-lg shadow p-6 mt-5 text-center">
     <h3 className="text-lg font-semibold mb-2">{title}</h3>
     <p className="text-sm text-gray-600 mb-4 px-4">{description}</p>
     <button
+      onClick={onClick}
       className="mt-2 inline-block bg-gradient-to-r from-teal-400 to-cyan-400 text-white font-semibold py-2 px-6 rounded-full shadow-md"
     >
       {buttonText}
@@ -97,6 +99,8 @@ const ProfilePages: React.FC = () => {
 
   // (CardSection and InputField defined at module scope above)
 
+  const navigate = useNavigate();
+
   return (
     <div className="max-w-4xl mx-auto ">
 
@@ -142,6 +146,7 @@ const ProfilePages: React.FC = () => {
         title="Verify Your Identity"
         description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
         buttonText="Start verification"
+        onClick={() => navigate('verify-identity')}
       />
 
       {/* --- CARD VERIFIKASI NOMOR TELEPON --- */}
