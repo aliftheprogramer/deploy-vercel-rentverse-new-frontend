@@ -1,6 +1,6 @@
 import type { AuthRepository } from '../../domain/repos';
 import type { User } from '../../domain/entities';
-import mockUsers from '../../../../role/all/profile/data/api/mockUsers';
+import mockUsers from '../../../profile/data/api/mockUsers';
 
 const MockAuthRepository: AuthRepository = {
   async findByEmail(email: string) {

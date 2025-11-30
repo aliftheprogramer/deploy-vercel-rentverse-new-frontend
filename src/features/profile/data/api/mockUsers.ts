@@ -1,4 +1,4 @@
-import dummy from '../../../../../data/DummyAuthToken.json';
+import dummy from '../../../../data/DummyAuthToken.json';
 
 type User = {
   id: string;

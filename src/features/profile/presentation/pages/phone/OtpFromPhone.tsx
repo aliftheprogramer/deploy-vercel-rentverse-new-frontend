@@ -1,16 +1,19 @@
-//src/role/all/profile/pages/email/OtpFromEmail.tsx
-
 import React, { useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import Modal from '../../../../../../components/Modal';
+import Modal from '../../../../../components/Modal';
 import mockUsers from '../../../data/api/mockUsers';
 
-const OtpFromEmail: React.FC = () => {
+// Simple OTP input component for 6 digits
+const OtpFromPhone: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const emailFromState = (location.state as { email?: string } | null)?.email ?? '';
+  // Try to get phone from location.state or query param
+  const phoneFromState = (location.state as { phone?: string } | null)?.phone;
   const tokenFromState = (location.state as { token?: string } | null)?.token ?? '123456';
+  const params = new URLSearchParams(location.search);
+  const phoneFromQuery = params.get('phone') || undefined;
+  const phone = phoneFromState ?? phoneFromQuery ?? '+620994722294829';
 
   const length = 6;
   const [values, setValues] = useState<string[]>(Array(length).fill(''));
@@ -28,20 +31,26 @@ const OtpFromEmail: React.FC = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>, idx: number) => {
     const v = e.target.value.replace(/[^0-9]/g, '');
     if (!v) {
+      // clear
       const next = [...values];
       next[idx] = '';
       setValues(next);
       return;
     }
+
+    // If user pastes full code or types multiple digits, distribute
     if (v.length > 1) {
       const chars = v.split('').slice(0, length - idx);
       const next = [...values];
-      for (let i = 0; i < chars.length; i++) next[idx + i] = chars[i];
+      for (let i = 0; i < chars.length; i++) {
+        next[idx + i] = chars[i];
+      }
       setValues(next);
       const newIndex = Math.min(length - 1, idx + v.length - 1);
       focusInput(newIndex + 1 <= length - 1 ? newIndex + 1 : newIndex);
       return;
     }
+
     const next = [...values];
     next[idx] = v;
     setValues(next);
@@ -75,21 +84,28 @@ const OtpFromEmail: React.FC = () => {
       setShowModal(true);
       return;
     }
+
     if (code !== tokenFromState) {
       setModalMessage('Kode OTP salah');
       setShowModal(true);
       return;
     }
+
     setIsSending(true);
+    // Placeholder: verified
     setTimeout(() => {
       setIsSending(false);
-      // mark verified in mock storage
       const state = location.state as { userId?: string } | null;
       const userId = state?.userId;
-      if (userId) mockUsers.setVerified(userId, 'isEmailVerified', true);
-      alert('Email verified (placeholder)');
+      if (userId) mockUsers.setVerified(userId, 'isPhoneVerified', true);
+      alert('Code accepted (placeholder).');
       navigate(-1);
-    }, 700);
+    }, 800);
+  };
+
+  const handleResend = () => {
+    // Placeholder resend
+    alert(`Resent code to ${phone}`);
   };
 
   return (
@@ -106,12 +122,12 @@ const OtpFromEmail: React.FC = () => {
       </div>
 
       <div className="bg-white rounded-lg shadow p-6 text-center border-2 border-blue-200">
-        <h2 className="text-2xl font-bold mb-2">Check Your Email</h2>
+        <h2 className="text-2xl font-bold mb-2">Check Your SMS</h2>
         <p className="text-sm text-gray-600 mb-6">
-          We've sent an activation code to {emailFromState}. Please enter the code to verify your Rentverse account.
+          We've sent an activation code to {phone}. Please enter the code to verify your Rentverse account.
         </p>
 
-        <div className="mb-4 text-sm font-mono text-gray-500">Dummy token: {tokenFromState}</div>
+          <div className="mb-4 text-sm font-mono text-gray-500">Dummy token: {tokenFromState}</div>
 
         <div className="flex items-center justify-center gap-3 mb-6">
           {Array.from({ length }).map((_, idx) => (
@@ -140,14 +156,12 @@ const OtpFromEmail: React.FC = () => {
         </div>
 
         <div className="text-sm text-gray-600">
-          Didn't get the email? Check your inbox or{' '}
-          <button onClick={() => alert(`Resent code to ${emailFromState}`)} className="text-teal-600 underline">
+          Didn't get the sms? Check your sms or{' '}
+          <button onClick={handleResend} className="text-teal-600 underline">
             resend the code
           </button>
           .
         </div>
-      </div>
-
       {showModal && (
         <Modal onClose={() => setShowModal(false)}>
           <div className="bg-white rounded-lg p-6 text-center">
@@ -164,8 +178,9 @@ const OtpFromEmail: React.FC = () => {
           </div>
         </Modal>
       )}
+      </div>
     </div>
   );
 };
 
-export default OtpFromEmail;
+export default OtpFromPhone;

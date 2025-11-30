@@ -7,19 +7,19 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Import Guards
 
-import { PublicRoute } from './components/PublicRoute'; // <--- Import baru
+import { PublicRoute } from './navigation/routes/PublicRoute'; // <--- Import baru
 import LoginPage from './features/auth/presentation/components/LoginPage';
 import { RegisterPage } from './features/auth/presentation/pages/RegisterPage';
 import MainPages from './role/unauthorized/main/MainPages';
 
 // Protected / authorized container and guards
-import { ProtectedRoute } from './components/ProtectedRoute';
-import MainContainerAuthorized from './role/all/MainContainerAuthorized';
-import ProfilePages from './role/all/profile/presentation/pages/ProfilePages';
-import VerificationIdentityPage from './role/all/profile/presentation/pages/identity/VerificationIdentityPage';
-import VerificationPhoneNumberPage from './role/all/profile/presentation/pages/phone/VerificationPhoneNumberPage';
-import OtpFromPhone from './role/all/profile/presentation/pages/phone/OtpFromPhone';
-import OtpFromEmail from './role/all/profile/presentation/pages/email/OtpFromEmail';
+import { ProtectedRoute } from './navigation/routes/ProtectedRoute';
+import MainContainerAuthorized from './navigation/MainContainerAuthorized';
+import ProfilePages from './features/profile/presentation/pages/ProfilePages';
+import VerificationIdentityPage from './features/profile/presentation/pages/identity/VerificationIdentityPage';
+import VerificationPhoneNumberPage from './features/profile/presentation/pages/phone/VerificationPhoneNumberPage';
+import OtpFromPhone from './features/profile/presentation/pages/phone/OtpFromPhone';
+import OtpFromEmail from './features/profile/presentation/pages/email/OtpFromEmail';
 
 function App() {
   return (

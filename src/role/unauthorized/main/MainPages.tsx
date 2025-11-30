@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TopBar } from '../../../components/TopBar';
 import { FooterCustom } from '../../../components/FooterCustom';
-import { UserSidebar } from '../../../components/UserSidebar'; 
+import { UserSidebar } from '../../../navigation/components/UserSidebar'; 
 
 import { WelcomePages } from '../screen/WelcomePages';
 import { RentPages } from '../screen/RentPages';
