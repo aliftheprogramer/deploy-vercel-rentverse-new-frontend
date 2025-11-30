@@ -17,6 +17,9 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import MainContainerAuthorized from './role/all/MainContainerAuthorized';
 import ProfilePages from './role/all/pages/ProfilePages';
 import VerificationIdentityPage from './role/all/pages/VerificationIdentityPage';
+import VerificationPhoneNumberPage from './role/all/pages/phone/VerificationPhoneNumberPage';
+import OtpFromPhone from './role/all/pages/phone/OtpFromPhone';
+import OtpFromEmail from './role/all/pages/email/OtpFromEmail';
 
 function App() {
   return (
@@ -34,6 +37,9 @@ function App() {
           <Route path=":role/:username/*" element={<MainContainerAuthorized />}>
             <Route index element={<ProfilePages />} />
             <Route path="verify-identity" element={<VerificationIdentityPage />} />
+            <Route path="verify-phone" element={<VerificationPhoneNumberPage />} />
+            <Route path="verify-phone/otp" element={<OtpFromPhone />} />
+            <Route path="verify-email/otp" element={<OtpFromEmail />} />
           </Route>
         </Route>
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Phone, ArrowLeft } from 'lucide-react';
+import Modal from '../../../../components/Modal';
 
 const VerificationPhoneNumberPage: React.FC = () => {
   const navigate = useNavigate();
@@ -10,13 +11,20 @@ const VerificationPhoneNumberPage: React.FC = () => {
   const handleSend = () => {
     const raw = phone.replace(/[^0-9]/g, '');
     if (!raw) {
-      alert('Please enter a valid phone number');
+      // show modal instead of alert
+      setModalMessage('Phone number wajib diisi');
+      setShowModal(true);
       return;
     }
-    // placeholder: call API to send verification SMS
-    alert(`Verification code sent to ${countryCode} ${phone}`);
-    navigate(-1);
+    // placeholder: create dummy token and navigate to otp page
+    const dummyToken = '123456';
+    // for testing show alert then navigate
+    // navigate relatively to 'otp' and pass state: phone + token
+    navigate('otp', { state: { phone: `${countryCode} ${phone}`, token: dummyToken } });
   };
+
+  const [showModal, setShowModal] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
 
   return (
     <div className="w-full max-w-4xl mx-auto">
@@ -68,6 +76,22 @@ const VerificationPhoneNumberPage: React.FC = () => {
           </button>
         </div>
       </div>
+      {showModal && (
+        <Modal onClose={() => setShowModal(false)}>
+          <div className="bg-white rounded-lg p-6 text-center">
+            <h3 className="font-semibold text-lg mb-2">Perhatian</h3>
+            <p className="mb-4">{modalMessage}</p>
+            <div className="flex justify-center">
+              <button
+                onClick={() => setShowModal(false)}
+                className="px-6 py-2 rounded bg-teal-500 text-white"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 };

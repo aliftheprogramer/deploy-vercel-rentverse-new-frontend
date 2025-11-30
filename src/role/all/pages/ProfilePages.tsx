@@ -5,6 +5,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import dummy from '../../../data/DummyAuthToken.json';
+import Modal from '../../../components/Modal';
 
 // Presentational components using Tailwind classes
 const CardSection: React.FC<{ title: string; description: string; buttonText: string; onClick?: () => void }> = ({
@@ -101,6 +102,26 @@ const ProfilePages: React.FC = () => {
 
   const navigate = useNavigate();
 
+  const [showModal, setShowModal] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
+
+  const handleEmailVerify = () => {
+    const emailToUse = email;
+    if (!emailToUse) {
+      setModalMessage('Email wajib diisi');
+      setShowModal(true);
+      return;
+    }
+    // create dummy token and navigate directly to otp email route
+    const dummyToken = '123456';
+    navigate('verify-email/otp', { state: { email: emailToUse, token: dummyToken } });
+  };
+
+  const handlePhoneVerify = () => {
+    // navigate to phone verification page (it will validate input there)
+    navigate('verify-phone');
+  };
+
   return (
     <div className="max-w-4xl mx-auto ">
 
@@ -154,13 +175,32 @@ const ProfilePages: React.FC = () => {
         title="Verify Your Phone number"
         description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
         buttonText="Start verification"
+        onClick={handlePhoneVerify}
       />
 
             <CardSection
         title="Verify Your Email Address"
         description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
-        buttonText="Start verification"
+              buttonText="Start verification"
+              onClick={handleEmailVerify}
       />
+
+            {showModal && (
+              <Modal onClose={() => setShowModal(false)}>
+                <div className="bg-white rounded-lg p-6 text-center">
+                  <h3 className="font-semibold text-lg mb-2">Perhatian</h3>
+                  <p className="mb-4">{modalMessage}</p>
+                  <div className="flex justify-center">
+                    <button
+                      onClick={() => setShowModal(false)}
+                      className="px-6 py-2 rounded bg-teal-500 text-white"
+                    >
+                      Tutup
+                    </button>
+                  </div>
+                </div>
+              </Modal>
+            )}
 
     </div>
   );
