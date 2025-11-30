@@ -1,8 +1,8 @@
 // src/features/auth/components/LoginForm.tsx
 import { TextField } from './TextField';
 import { useNavigate } from 'react-router-dom';
-import { mockAuth } from '../api/mockAuth';
-import dummy from '../../../data/DummyAuthToken.json';
+import { mockAuth } from '../../data/api/mockAuth';
+import dummy from '../../../../data/DummyAuthToken.json';
 
 interface LoginFormProps {
   onSwitchMode: () => void;

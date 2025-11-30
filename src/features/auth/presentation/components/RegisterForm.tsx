@@ -1,7 +1,7 @@
 // src/features/auth/components/RegisterForm.tsx
 import { useState } from 'react';
 import { TextField } from './TextField';
-import { mockAuth } from '../api/mockAuth';
+import { mockAuth } from '../../data/api/mockAuth';
 import { useNavigate } from 'react-router-dom';
 
 interface RegisterFormProps {

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Phone, ArrowLeft } from 'lucide-react';
-import Modal from '../../../../components/Modal';
+import Modal from '../../../../../components/Modal';
 
 const VerificationPhoneNumberPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [countryCode, setCountryCode] = useState('+62');
   const [phone, setPhone] = useState('');
 
@@ -20,7 +21,8 @@ const VerificationPhoneNumberPage: React.FC = () => {
     const dummyToken = '123456';
     // for testing show alert then navigate
     // navigate relatively to 'otp' and pass state: phone + token
-    navigate('otp', { state: { phone: `${countryCode} ${phone}`, token: dummyToken } });
+    const incoming = (location.state as { userId?: string } | null) || null;
+    navigate('otp', { state: { phone: `${countryCode} ${phone}`, token: dummyToken, userId: incoming?.userId } });
   };
 
   const [showModal, setShowModal] = useState(false);

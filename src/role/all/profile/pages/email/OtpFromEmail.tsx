@@ -1,7 +1,10 @@
+//src/role/all/profile/pages/email/OtpFromEmail.tsx
+
 import React, { useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import Modal from '../../../../components/Modal';
+import Modal from '../../../../../components/Modal';
+import mockUsers from '../../api/mockUsers';
 
 const OtpFromEmail: React.FC = () => {
   const navigate = useNavigate();
@@ -80,6 +83,10 @@ const OtpFromEmail: React.FC = () => {
     setIsSending(true);
     setTimeout(() => {
       setIsSending(false);
+      // mark verified in mock storage
+      const state = location.state as { userId?: string } | null;
+      const userId = state?.userId;
+      if (userId) mockUsers.setVerified(userId, 'isEmailVerified', true);
       alert('Email verified (placeholder)');
       navigate(-1);
     }, 700);

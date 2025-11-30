@@ -4,8 +4,10 @@
 
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import dummy from '../../../data/DummyAuthToken.json';
-import Modal from '../../../components/Modal';
+import dummy from '../../../../data/DummyAuthToken.json';
+import Modal from '../../../../components/Modal';
+import mockUsers from '../api/mockUsers';
+import { CheckCircle } from 'lucide-react';
 
 // Presentational components using Tailwind classes
 const CardSection: React.FC<{ title: string; description: string; buttonText: string; onClick?: () => void }> = ({
@@ -105,34 +107,39 @@ const ProfilePages: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
 
+  const userId = matched?.id || undefined;
+
   const handleEmailVerify = () => {
     const emailToUse = email;
-    if (!emailToUse) {
+    if (!emailToUse || !userId) {
       setModalMessage('Email wajib diisi');
       setShowModal(true);
       return;
     }
-    // create dummy token and navigate directly to otp email route
-    const dummyToken = '123456';
-    navigate('verify-email/otp', { state: { email: emailToUse, token: dummyToken } });
+    const dummyToken = mockUsers.getDummyTokenForUser(userId);
+    navigate('verify-email/otp', { state: { email: emailToUse, token: dummyToken, userId } });
   };
 
   const handlePhoneVerify = () => {
-    // navigate to phone verification page (it will validate input there)
-    navigate('verify-phone');
+    if (!userId) {
+      setModalMessage('User tidak ditemukan');
+      setShowModal(true);
+      return;
+    }
+    navigate('verify-phone', { state: { userId } });
   };
 
   return (
     <div className="max-w-4xl mx-auto ">
 
       {/* --- HEADER: My Profile --- */}
-      <div className="flex items-center mb-4">
+      {/* <div className="flex items-center mb-4">
         <h1 className="text-2xl font-bold text-gray-900">My Profile</h1>
       </div>
 
       <p className="text-gray-600 mb-6 font-medium">
         Just 3 more steps to complete your profile and start enjoying all our services.
-      </p>
+      </p> */}
 
       {/* --- CARD UTAMA: Profil Pengguna --- */}
       <div className="bg-white rounded-lg shadow p-6 mb-6 border-0">
@@ -161,46 +168,87 @@ const ProfilePages: React.FC = () => {
           <InputField label="Country of citizenship" value={citizenship} />
         </div>
       </div>
-
-      {/* --- CARD VERIFIKASI IDENTITAS --- */}
-      <CardSection
-        title="Verify Your Identity"
-        description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
-        buttonText="Start verification"
-        onClick={() => navigate('verify-identity')}
-      />
+      {/* eKYC / identity verification */}
+      {!mockUsers.isVerified(userId, 'isEKYCVerified') ? (
+        <CardSection
+          title="Verify Your Identity"
+          description="We need your official identification documents to verify your account and unlock full access."
+          buttonText="Start verification"
+          onClick={() => navigate('verify-identity')}
+        />
+      ) : (
+        <div className="bg-white rounded-lg shadow p-6 mt-5 text-center">
+          <div className="flex items-center justify-center gap-3">
+            <CheckCircle className="text-teal-500" />
+            <div>
+              <h3 className="text-lg font-semibold">Identity verified</h3>
+              <p className="text-sm text-gray-600">Your identity (eKYC) has been verified.</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* --- CARD VERIFIKASI NOMOR TELEPON --- */}
-      <CardSection
-        title="Verify Your Phone number"
-        description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
-        buttonText="Start verification"
-        onClick={handlePhoneVerify}
-      />
+      <div className="grid grid-cols-1 gap-4">
+        {/* Phone verification section */}
+        {!mockUsers.isVerified(userId, 'isPhoneVerified') ? (
+          <CardSection
+            title="Verify Your Phone number"
+            description="We need your phone number to verify your account and enable phone-based recovery."
+            buttonText="Start verification"
+            onClick={handlePhoneVerify}
+          />
+        ) : (
+          <div className="bg-white rounded-lg shadow p-6 mt-5 text-center">
+            <div className="flex items-center justify-center gap-3">
+              <CheckCircle className="text-teal-500" />
+              <div>
+                <h3 className="text-lg font-semibold">Phone number verified</h3>
+                <p className="text-sm text-gray-600">Your phone number has been verified.</p>
+              </div>
+            </div>
+          </div>
+        )}
 
-            <CardSection
-        title="Verify Your Email Address"
-        description="We need your official identification documents to verify your account and unlock full access. Rest assured, your data is safe and handled confidentially."
-              buttonText="Start verification"
-              onClick={handleEmailVerify}
-      />
+        {/* Email verification section */}
+        {!mockUsers.isVerified(userId, 'isEmailVerified') ? (
+          <CardSection
+            title="Verify Your Email Address"
+            description="Verify your email so we can send important account messages and help recover access."
+            buttonText="Start verification"
+            onClick={handleEmailVerify}
+          />
+        ) : (
+          <div className="bg-white rounded-lg shadow p-6 mt-5 text-center">
+            <div className="flex items-center justify-center gap-3">
+              <CheckCircle className="text-teal-500" />
+              <div>
+                <h3 className="text-lg font-semibold">Email anda sudah terverifikasi</h3>
+                <p className="text-sm text-gray-600">Your email has been verified.</p>
+              </div>
+            </div>
+          </div>
+        )}
 
-            {showModal && (
-              <Modal onClose={() => setShowModal(false)}>
-                <div className="bg-white rounded-lg p-6 text-center">
-                  <h3 className="font-semibold text-lg mb-2">Perhatian</h3>
-                  <p className="mb-4">{modalMessage}</p>
-                  <div className="flex justify-center">
-                    <button
-                      onClick={() => setShowModal(false)}
-                      className="px-6 py-2 rounded bg-teal-500 text-white"
-                    >
-                      Tutup
-                    </button>
-                  </div>
-                </div>
-              </Modal>
-            )}
+
+      </div>
+
+      {showModal && (
+        <Modal onClose={() => setShowModal(false)}>
+          <div className="bg-white rounded-lg p-6 text-center">
+            <h3 className="font-semibold text-lg mb-2">Perhatian</h3>
+            <p className="mb-4">{modalMessage}</p>
+            <div className="flex justify-center">
+              <button
+                onClick={() => setShowModal(false)}
+                className="px-6 py-2 rounded bg-teal-500 text-white"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
 
     </div>
   );

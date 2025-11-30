@@ -8,18 +8,18 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 // Import Guards
 
 import { PublicRoute } from './components/PublicRoute'; // <--- Import baru
-import LoginPage from './features/auth/components/LoginPage';
-import { RegisterPage } from './features/auth/pages/RegisterPage';
+import LoginPage from './features/auth/presentation/components/LoginPage';
+import { RegisterPage } from './features/auth/presentation/pages/RegisterPage';
 import MainPages from './role/unauthorized/main/MainPages';
 
 // Protected / authorized container and guards
 import { ProtectedRoute } from './components/ProtectedRoute';
 import MainContainerAuthorized from './role/all/MainContainerAuthorized';
-import ProfilePages from './role/all/pages/ProfilePages';
-import VerificationIdentityPage from './role/all/pages/VerificationIdentityPage';
-import VerificationPhoneNumberPage from './role/all/pages/phone/VerificationPhoneNumberPage';
-import OtpFromPhone from './role/all/pages/phone/OtpFromPhone';
-import OtpFromEmail from './role/all/pages/email/OtpFromEmail';
+import ProfilePages from './role/all/profile/pages/ProfilePages';
+import VerificationIdentityPage from './role/all/profile/pages/VerificationIdentityPage';
+import VerificationPhoneNumberPage from './role/all/profile/pages/phone/VerificationPhoneNumberPage';
+import OtpFromPhone from './role/all/profile/pages/phone/OtpFromPhone';
+import OtpFromEmail from './role/all/profile/pages/email/OtpFromEmail';
 
 function App() {
   return (

@@ -7,7 +7,10 @@
 			"password": "tenant123",
 			"role": "tenant",
 			"token": "token-tenant-abc123",
-			"fullname": "Budi Singer"
+			"fullname": "Budi Singer",
+			"isEmailVerified": false,
+			"isEKYCVerified": false,
+			"isPhoneVerified": false
 		},
 		{
 			"id": "user-owner-1",
@@ -15,7 +18,10 @@
 			"password": "owner123",
 			"role": "owner",
 			"token": "token-owner-def456",
-			"fullname": "Siti Rahma"
+			"fullname": "Siti Rahma",
+			"isEmailVerified": false,
+			"isEKYCVerified": false,
+			"isPhoneVerified": false
 		},
 		{
 			"id": "user-admin-1",
@@ -23,7 +29,10 @@
 			"password": "admin123",
 			"role": "admin",
 			"token": "token-admin-xyz789",
-			"fullname": "Admin User"
+			"fullname": "Admin User",
+			"isEmailVerified": false,
+			"isEKYCVerified": false,
+			"isPhoneVerified": false
 		}
 	]
 }

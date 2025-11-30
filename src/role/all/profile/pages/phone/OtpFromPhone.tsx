@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import Modal from '../../../../components/Modal';
+import Modal from '../../../../../components/Modal';
+import mockUsers from '../../api/mockUsers';
 
 // Simple OTP input component for 6 digits
 const OtpFromPhone: React.FC = () => {
@@ -94,6 +95,9 @@ const OtpFromPhone: React.FC = () => {
     // Placeholder: verified
     setTimeout(() => {
       setIsSending(false);
+      const state = location.state as { userId?: string } | null;
+      const userId = state?.userId;
+      if (userId) mockUsers.setVerified(userId, 'isPhoneVerified', true);
       alert('Code accepted (placeholder).');
       navigate(-1);
     }, 800);
