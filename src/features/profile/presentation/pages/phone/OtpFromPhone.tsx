@@ -21,6 +21,7 @@ const OtpFromPhone: React.FC = () => {
   const [isSending, setIsSending] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [modalMessage, setModalMessage] = useState('');
+  const [modalSuccess, setModalSuccess] = useState(false);
 
   const focusInput = (index: number) => {
     const el = inputsRef.current[index];
@@ -98,8 +99,9 @@ const OtpFromPhone: React.FC = () => {
       const state = location.state as { userId?: string } | null;
       const userId = state?.userId;
       if (userId) mockUsers.setVerified(userId, 'isPhoneVerified', true);
-      alert('Code accepted (placeholder).');
-      navigate(-1);
+      setModalMessage('Verifikasi berhasil. Nomor telepon telah terverifikasi.');
+      setModalSuccess(true);
+      setShowModal(true);
     }, 800);
   };
 
@@ -163,13 +165,21 @@ const OtpFromPhone: React.FC = () => {
           .
         </div>
       {showModal && (
-        <Modal onClose={() => setShowModal(false)}>
+        <Modal
+          onClose={() => {
+            setShowModal(false);
+            if (modalSuccess) navigate(-1);
+          }}
+        >
           <div className="bg-white rounded-lg p-6 text-center">
-            <h3 className="font-semibold text-lg mb-2">Error</h3>
+            <h3 className="font-semibold text-lg mb-2">{modalSuccess ? 'Sukses' : 'Error'}</h3>
             <p className="mb-4">{modalMessage}</p>
             <div className="flex justify-center">
               <button
-                onClick={() => setShowModal(false)}
+                onClick={() => {
+                  setShowModal(false);
+                  if (modalSuccess) navigate(-1);
+                }}
                 className="px-6 py-2 rounded bg-teal-500 text-white"
               >
                 Tutup
