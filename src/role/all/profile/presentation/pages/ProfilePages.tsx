@@ -4,9 +4,9 @@
 
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import dummy from '../../../../data/DummyAuthToken.json';
-import Modal from '../../../../components/Modal';
-import mockUsers from '../api/mockUsers';
+import dummy from '../../../../../data/DummyAuthToken.json';
+import Modal from '../../../../../components/Modal';
+import mockUsers from '../../data/api/mockUsers';
 import { CheckCircle } from 'lucide-react';
 
 // Presentational components using Tailwind classes

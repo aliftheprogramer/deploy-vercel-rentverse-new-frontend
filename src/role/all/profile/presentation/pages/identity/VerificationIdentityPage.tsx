@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Camera, User, ArrowLeft } from 'lucide-react';
-import VerificationCard from '../widget/VerificationCard';
+import VerificationCard from '../../widget/VerificationCard';
 
 const VerificationIdentityPage: React.FC = () => {
   const navigate = useNavigate();

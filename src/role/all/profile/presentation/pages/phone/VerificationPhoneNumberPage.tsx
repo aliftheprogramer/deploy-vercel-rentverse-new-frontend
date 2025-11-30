@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Phone, ArrowLeft } from 'lucide-react';
-import Modal from '../../../../../components/Modal';
+import Modal from '../../../../../../components/Modal';
 
 const VerificationPhoneNumberPage: React.FC = () => {
   const navigate = useNavigate();

@@ -15,11 +15,11 @@ import MainPages from './role/unauthorized/main/MainPages';
 // Protected / authorized container and guards
 import { ProtectedRoute } from './components/ProtectedRoute';
 import MainContainerAuthorized from './role/all/MainContainerAuthorized';
-import ProfilePages from './role/all/profile/pages/ProfilePages';
-import VerificationIdentityPage from './role/all/profile/pages/VerificationIdentityPage';
-import VerificationPhoneNumberPage from './role/all/profile/pages/phone/VerificationPhoneNumberPage';
-import OtpFromPhone from './role/all/profile/pages/phone/OtpFromPhone';
-import OtpFromEmail from './role/all/profile/pages/email/OtpFromEmail';
+import ProfilePages from './role/all/profile/presentation/pages/ProfilePages';
+import VerificationIdentityPage from './role/all/profile/presentation/pages/identity/VerificationIdentityPage';
+import VerificationPhoneNumberPage from './role/all/profile/presentation/pages/phone/VerificationPhoneNumberPage';
+import OtpFromPhone from './role/all/profile/presentation/pages/phone/OtpFromPhone';
+import OtpFromEmail from './role/all/profile/presentation/pages/email/OtpFromEmail';
 
 function App() {
   return (
