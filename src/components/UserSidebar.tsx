@@ -115,12 +115,13 @@ export const UserSidebar = ({ open, onClose, role, userProfile, position = 'righ
           top: 0,
           bottom: 0,
           width: '300px', 
-          height: persistent ? '100vh' : undefined,
+          /* when persistent, match parent's height instead of forcing viewport height */
+          height: persistent ? '100%' : undefined,
           backgroundColor: 'white', zIndex: 50, 
           boxShadow: position === 'left' ? '2px 0 5px rgba(0,0,0,0.1)' : '-2px 0 5px rgba(0,0,0,0.1)',
           left: position === 'left' ? 0 : undefined,
           right: position === 'right' ? 0 : undefined,
-          overflow: 'auto'
+          overflow: 'hidden' /* keep logout visible; make inner nav scroll */
         }}
       >
         <div style={{ padding: '20px', height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -154,7 +155,7 @@ export const UserSidebar = ({ open, onClose, role, userProfile, position = 'righ
           </div>
 
           {/* Menu Items */}
-          <nav style={{ flexGrow: 1 }}>
+          <nav style={{ flexGrow: 1, overflow: 'auto' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
               {sidebarItems.map((it) => (
                 <MenuItem key={it.to} {...it} />
@@ -162,19 +163,21 @@ export const UserSidebar = ({ open, onClose, role, userProfile, position = 'righ
             </div>
           </nav>
 
-          {/* Logout Button di Bagian Bawah */}
-          <div style={{ padding: '15px 0', borderTop: '1px solid #eee' }}>
-            <button
-              onClick={handleLogout}
-              style={{ 
-                display: 'flex', alignItems: 'center', gap: '10px', width: '100%', 
-                padding: '10px', color: 'red', fontWeight: 'bold', 
-                backgroundColor: 'transparent', border: 'none', cursor: 'pointer' 
-              }}
-            >
-              <LogOut size={20} style={{ color: 'red' }} />
-              Logout
-            </button>
+          {/* Logout Button fixed at bottom of panel container */}
+          <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid #f0f0f0' }}>
+            <div style={{ padding: '10px' }}>
+              <button
+                onClick={handleLogout}
+                style={{ 
+                  display: 'flex', alignItems: 'center', gap: '10px', width: '100%', 
+                  padding: '12px 14px', color: 'red', fontWeight: '700', 
+                  backgroundColor: 'transparent', borderRadius: 8, border: '1px solid rgba(255,0,0,0.06)', cursor: 'pointer' 
+                }}
+              >
+                <LogOut size={18} style={{ color: 'red' }} />
+                <span style={{ marginLeft: 4 }}>Logout</span>
+              </button>
+            </div>
           </div>
         </div>
       </aside>

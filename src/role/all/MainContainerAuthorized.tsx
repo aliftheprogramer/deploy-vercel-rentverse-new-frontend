@@ -36,12 +36,12 @@ const MainContainerAuthorized: React.FC = () => {
       </div>
 
       {/* Right content column */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', backgroundColor: '#EEEEEE' }}>
+      <div style={{ flex: 1, display: 'block', backgroundColor: '#EEEEEE' }}>
         <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', padding: '12px 18px' }}>
           {/* header intentionally minimal; logo removed as requested. border removed to avoid top line above content */}
         </header>
 
-        <main style={{ flex: 1, padding: 16 }}>
+        <main style={{ padding: 16 }}>
           <Outlet />
         </main>
       </div>
