@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { TopBar } from '../../../features/auth/components/TopBar';
-import { FooterCustom } from '../../../features/auth/components/FooterCustom';
+import { TopBar } from '../../../components/TopBar';
+import { FooterCustom } from '../../../components/FooterCustom';
 import { HeroSectionListProperty } from '../components/property/HeroSectionListProperty';
 import { ItemProperty, type Property } from '../components/property/ItemProperty';
 import { DetailProperty } from '../components/property/DetailProperty';

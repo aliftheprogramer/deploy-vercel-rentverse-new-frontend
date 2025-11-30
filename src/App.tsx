@@ -15,8 +15,8 @@ import MainPages from './role/unauthorized/main/MainPages';
 // Protected / authorized container and guards
 import { ProtectedRoute } from './components/ProtectedRoute';
 import MainContainerAuthorized from './role/all/MainContainerAuthorized';
-import ProfilePages from './role/all/screen/ProfilePages';
-import VerificationIdentityPage from './role/all/screen/VerificationIdentityPage';
+import ProfilePages from './role/all/pages/ProfilePages';
+import VerificationIdentityPage from './role/all/pages/VerificationIdentityPage';
 
 function App() {
   return (

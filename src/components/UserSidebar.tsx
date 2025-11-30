@@ -1,7 +1,7 @@
 // src/features/auth/components/UserSidebar.tsx
 
 import React from 'react';
-import dummy from '../../../data/DummyAuthToken.json';
+import dummy from '../data/DummyAuthToken.json';
 import { LayoutDashboard, Home, List, Heart, Star, LogOut, Clock, Bell, PlusSquare } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 

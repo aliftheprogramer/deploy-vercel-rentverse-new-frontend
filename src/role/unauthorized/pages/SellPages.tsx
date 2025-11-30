@@ -1,5 +1,5 @@
-import { TopBar } from '../../../features/auth/components/TopBar';
-import { FooterCustom } from '../../../features/auth/components/FooterCustom';
+import { TopBar } from '../../../components/TopBar';
+import { FooterCustom } from '../../../components/FooterCustom';
 
 export const SellPages = () => {
 	return (

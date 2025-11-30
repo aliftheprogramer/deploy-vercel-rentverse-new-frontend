@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, useNavigate, useParams } from 'react-router-dom';
-import UserSidebar from '../../features/auth/components/UserSidebar';
+import UserSidebar from '../../components/UserSidebar';
 
 const MainContainerAuthorized: React.FC = () => {
   // Sidebar always visible in authorized container
